@@ -138,7 +138,6 @@ export const tools = [
   'HTML & CSS',
   'Git',
   'Helpdesk tool', // TODO: e.g. Zendesk, Freshdesk, Help Scout
-  'CRM', // TODO: e.g. HubSpot, Zoho
 ];
 
 // TODO: confirm role titles; bullets are placeholders - edit freely
