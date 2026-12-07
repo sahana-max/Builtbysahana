@@ -65,7 +65,6 @@ export const about = {
   ],
   highlights: [
     'Developer depth, so I understand the problem behind the ticket',
-    'Clear, calm client communication, even during escalations',
     'Proactive onboarding and retention, not just reactive support',
   ],
 };
