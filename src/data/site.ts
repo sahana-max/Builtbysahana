@@ -47,7 +47,7 @@ export const hero = {
   stats: [
     { value: yearsExperience, suffix: '+', label: 'Years of experience' },
     { value: 120, suffix: '+', label: 'Clients supported' },
-    { value: 85, suffix: '+', label: 'Websites built & maintained' },
+    { value: 300, suffix: '+', label: 'Websites built & maintained' },
     { value: 200, suffix: '+', label: 'Tickets resolved' },
   ],
   imageAlt: 'Sahana Kaushar, web developer and Customer Success Manager, smiling while working on a laptop',
