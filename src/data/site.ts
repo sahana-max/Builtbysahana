@@ -3,14 +3,18 @@
  * Items marked TODO are placeholders - replace them with your real numbers/copy.
  */
 
+export const startYear = 2019; // career start
+export const csmSince = 'October 2026';
+export const yearsExperience = new Date().getFullYear() - startYear;
+
 export const site = {
   url: 'https://sahanakaushar.com', // TODO: your real domain (also in astro.config.mjs + public/robots.txt)
   name: 'Sahana Kaushar',
   title: 'Sahana Kaushar | Customer Success Manager & SEO Specialist',
   description:
-    'Sahana Kaushar is a Customer Success Manager and SEO specialist from Assam, India, with 6 years of WordPress development experience. Technical SEO, client success and support.',
+    'Sahana Kaushar is a Customer Success Manager and SEO specialist from Assam, India. WordPress developer since 2019, now leading SEO, support and client success.',
   tagline:
-    'I turn six years of WordPress engineering into calm, data-led customer success and search growth.',
+    'I turn WordPress engineering experience into calm, data-led customer success and search growth.',
   location: 'Assam, India',
   timezone: 'IST (UTC+05:30)',
   email: 'sahanakaushar221@gmail.com',
@@ -19,7 +23,6 @@ export const site = {
   whatsapp: 'https://wa.me/916000367228',
   linkedin: 'https://www.linkedin.com/in/sahana-kaushar-097190175',
   github: 'https://github.com/sahana-max',
-  cvFile: '/Sahana-Kaushar-CV.pdf', // TODO: drop your CV PDF into /public with this name
   ogImage: '/og.png',
   // Contact form: paste a Formspree endpoint (https://formspree.io/f/xxxx) or
   // Web3Forms (https://api.web3forms.com/submit + accessKey). Empty = opens your email app.
@@ -43,7 +46,7 @@ export const hero = {
   roles: ['Customer Success Manager', 'SEO Specialist', 'WordPress Developer'],
   // TODO: replace placeholder stats with your real numbers
   stats: [
-    { value: 6, suffix: '+', label: 'Years of experience' },
+    { value: yearsExperience, suffix: '+', label: 'Years of experience' },
     { value: 120, suffix: '+', label: 'Clients supported' },
     { value: 85, suffix: '+', label: 'SEO audits delivered' },
     { value: 2500, suffix: '+', label: 'Tickets resolved' },
@@ -54,9 +57,9 @@ export const hero = {
 export const about = {
   heading: 'From shipping code to growing customers',
   paragraphs: [
-    'I spent six years as a WordPress developer building themes and plugins, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
+    'I started my journey in 2019 as a WordPress developer, building themes and plugins, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
     'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me into SEO and, today, into customer success.',
-    'As a Customer Success Manager I own all SEO work, the support queue and the client relationship. Because I have built the sites I now optimise, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
+    'Since October 2026 I have been a Customer Success Manager, owning all SEO work, the support queue and the client relationship. Because I have built the sites I now optimise, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
   ],
   highlights: [
     'Developer depth, so technical SEO fixes are scoped honestly',
@@ -134,7 +137,7 @@ export const experience = [
   {
     role: 'Customer Success Manager (SEO-focused)',
     company: 'Your current company',
-    period: '2024 - Present',
+    period: 'October 2026 - Present',
     points: [
       'Own all SEO work: on-page, technical, audits, reporting in Google Search Console and GA4.',
       'Manage support tickets and email, plus day-to-day client communication.',
@@ -142,22 +145,13 @@ export const experience = [
     ],
   },
   {
-    role: 'Senior WordPress Developer',
-    company: 'Previous company',
-    period: '2021 - 2024',
-    points: [
-      'Built custom themes and plugins and WooCommerce stores.',
-      'Led speed optimisation work and Core Web Vitals improvements.',
-      'Handled bug fixing and client change requests end to end.',
-    ],
-  },
-  {
     role: 'WordPress Developer',
-    company: 'Earlier company',
-    period: '2018 - 2021',
+    company: 'Previous company', // TODO: add your real employers (split into more roles if you like)
+    period: '2019 - 2026',
     points: [
-      'Delivered Elementor and Gutenberg sites for small businesses.',
-      'Maintained and secured client sites, and supported them after launch.',
+      'Built custom themes and plugins, Elementor and Gutenberg sites, and WooCommerce stores.',
+      'Led speed optimisation work and Core Web Vitals improvements.',
+      'Handled bug fixing, maintenance and client change requests end to end.',
     ],
   },
 ];
@@ -222,11 +216,6 @@ export const certifications = [
   { year: '2023', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
   { year: '2022', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
 ];
-
-export const resume = {
-  heading: 'Want the full picture?',
-  text: 'Download my CV for the complete work history, skills and certifications.',
-};
 
 export const contact = {
   heading: "Let's work together",

@@ -14,8 +14,8 @@ npm run preview
 Everything (copy, stats, skills, experience, case studies, testimonials, contact links) is in **`src/data/site.ts`**.
 Items marked `TODO` are placeholders (stats, case-study metrics, employers, testimonials) - replace them with real, verifiable facts.
 
-- Profile photo: replace `src/assets/profile.svg` with a portrait (JPG/PNG/WebP, 4:5) and update the import in `src/components/Hero.astro`.
-- CV: put your PDF at `public/Sahana-Kaushar-CV.pdf`.
+- Hero photo: use a PNG/WebP with a transparent background (a cut-out of you). Replace `src/assets/profile.svg` and update the import in `src/components/Hero.astro`.
+- Career dates: `startYear` and `csmSince` at the top of `src/data/site.ts` drive the years-of-experience number.
 - Social image: replace `public/og.png` (1200x630).
 - Domain: set it in `astro.config.mjs`, `src/data/site.ts` (`url`) and `public/robots.txt`.
 

@@ -1,19 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.svg';
-import { hero, site } from '../data/site';
+import { hero, site, yearsExperience } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__panel" aria-hidden="true"></div>
-  <div class="hero__shapes" aria-hidden="true">
-    <span class="shape shape--1"></span>
-    <span class="shape shape--2"></span>
-    <span class="shape shape--3"></span>
-  </div>
-  <div class="container hero__grid">
+  <div class="hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow" data-hero-fade>{hero.eyebrow}</p>
+      <p class="eyebrow" data-hero-fade><span class="wave" aria-hidden="true">&#128075;</span> {hero.eyebrow}</p>
       <h1 id="hero-title" class="hero__title">
         <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
         <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
@@ -29,10 +24,6 @@ import Icon from './Icon.astro';
         </span>
       </p>
       <p class="hero__tagline" data-hero-fade>{site.tagline}</p>
-      <div class="hero__cta" data-hero-fade>
-        <a href={site.cvFile} class="btn btn--dark" download data-magnetic><Icon name="download" size={20} />Download CV</a>
-        <a href="#contact" class="btn btn--ghost" data-magnetic>Hire me<Icon name="arrow" size={20} /></a>
-      </div>
       <ul class="socials" data-hero-fade aria-label="Social links">
         <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
         <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
@@ -40,17 +31,14 @@ import Icon from './Icon.astro';
       </ul>
     </div>
     <div class="hero__media" data-hero-media>
-      <div class="hero__photo">
-        <Image src={profile} alt={hero.imageAlt} widths={[400, 640, 800]} sizes="(min-width: 900px) 440px, 80vw" loading="eager" fetchpriority="high" />
-      </div>
-      <div class="hero__seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120" class="hero__seal-ring">
-          <defs><path id="seal" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
-          <text><textPath href="#seal" startOffset="0" textLength="284" lengthAdjust="spacing">YEARS OF EXPERIENCE • YEARS OF EXPERIENCE •</textPath></text>
-        </svg>
-        <span class="hero__seal-num">6+</span>
-      </div>
-      <p class="hero__badge"><strong>{site.location}</strong><span>{site.timezone}</span></p>
+      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 900]} sizes="(min-width: 900px) 640px, 90vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="hero__seal" role="img" aria-label={`${yearsExperience}+ years of experience`}>
+      <svg viewBox="0 0 160 160" class="hero__seal-ring" aria-hidden="true">
+        <defs><path id="seal" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
+        <text><textPath href="#seal" startOffset="0" textLength="385" lengthAdjust="spacing">YEARS OF EXPERIENCE • YEARS OF EXPERIENCE •</textPath></text>
+      </svg>
+      <span class="hero__seal-num" aria-hidden="true">{yearsExperience}+</span>
     </div>
   </div>
   <div class="container">

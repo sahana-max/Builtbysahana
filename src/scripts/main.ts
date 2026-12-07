@@ -10,6 +10,25 @@ const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 
 /* ---------- Works with or without motion ---------- */
+function initMenu() {
+  const btn = $<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = $('[data-menu]');
+  const nav = $('[data-nav]');
+  if (!btn || !menu) return;
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.hidden = !open;
+  };
+  btn.addEventListener('click', () => set(menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as Element).closest('[data-nav]')) set(false); });
+  const solid = () => nav?.classList.toggle('is-solid', scrollY > 40);
+  solid();
+  addEventListener('scroll', solid, { passive: true });
+}
+
 function initSlider() {
   const slider = $('[data-slider]');
   if (!slider) return;
@@ -81,7 +100,7 @@ function initNav(ctx: gsap.Context) {
         },
       });
     });
-    if (nav && !reduce && innerWidth >= 1000) {
+    if (nav && !reduce) {
       ScrollTrigger.create({
         start: 0,
         end: 'max',
@@ -125,7 +144,6 @@ function intro(): Promise<void> {
       tl.from(heroLines, { yPercent: 115, duration: 0.9, stagger: 0.12 })
         .from(fades, { y: 24, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.5');
       if (media) tl.from(media, { scale: 0.9, opacity: 0, duration: 1 }, 0.1);
-      gsap.to('.shape', { y: 'random(-30, 30)', x: 'random(-20, 20)', duration: 'random(4, 6)', repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: 0.4 });
     };
     if (!pre || !counter) return play();
     const n = { v: 0 };
@@ -218,6 +236,7 @@ function initMagneticAndCursor() {
 }
 
 /* ---------- Boot ---------- */
+initMenu();
 initSlider();
 initForm();
 

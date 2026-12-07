@@ -4,7 +4,7 @@ import { experience } from '../data/site';
 <section class="section section--mint" id="experience" aria-labelledby="exp-title">
   <div class="container">
     <h2 id="exp-title" class="center" data-reveal>The path I've taken</h2>
-    <ol class="path" data-timeline>
+    <ol class="path" data-timeline style={`--cols:${experience.length}`}>
       <li class="path__line" aria-hidden="true"></li>
       {experience.map((e, i) => (
         <li class={`path__item path__item--${i % 2 ? 'down' : 'up'}`} style={`--col:${i + 1}`} data-reveal>
