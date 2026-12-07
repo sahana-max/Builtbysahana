@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/inter';
+import '@fontsource-variable/red-hat-display';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -25,7 +24,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,7 +32,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0A0F1F" />
+    <meta name="theme-color" content="#BFEBE5" />
     <meta name="author" content={site.name} />
 
     <meta property="og:type" content="website" />
@@ -54,10 +53,6 @@ const jsonLd = {
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-        } catch (e) {}
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduce-motion');
       })();
     </script>

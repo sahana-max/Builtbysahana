@@ -1,21 +1,25 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/placeholders/portrait-2.svg';
 import { services } from '../data/site';
 import Icon from './Icon.astro';
 ---
-<section class="section" id="services" aria-labelledby="services-title">
+<section class="section section--tint" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section__head" data-reveal>
-      <p class="kicker">What I do</p>
-      <h2 id="services-title">Services</h2>
+    <h2 id="services-title" class="center" data-reveal>My best services</h2>
+    <div class="services">
+      <div class="services__photo" data-reveal>
+        <Image src={portrait} alt="Placeholder portrait of Sahana Kaushar" widths={[320, 480]} sizes="(min-width: 900px) 340px, 70vw" loading="lazy" />
+      </div>
+      <ul class="services__grid" data-stagger>
+        {services.map((s) => (
+          <li class="service">
+            <span class="service__icon"><Icon name={s.icon} size={30} /></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="grid grid--4" data-stagger>
-      {services.map((s) => (
-        <li class="card service">
-          <span class="service__icon"><Icon name={s.icon} size={28} /></span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
-      ))}
-    </ul>
   </div>
 </section>

@@ -1,11 +1,21 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/placeholders/portrait-2.svg';
 import { skills, tools } from '../data/site';
 ---
 <section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="section__head" data-reveal>
+    <div class="center" data-reveal>
       <p class="kicker">Toolkit</p>
-      <h2 id="skills-title">Skills</h2>
+      <h2 id="skills-title">Here's how I can help you</h2>
+    </div>
+    <div class="orbit" data-reveal>
+      <div class="orbit__center">
+        <Image src={portrait} alt="" widths={[240, 360]} sizes="240px" loading="lazy" />
+      </div>
+      <ul class="orbit__tools" aria-label="Tools I work in">
+        {tools.map((t, i) => <li class="orbit__tool" style={`--i:${i};--n:${tools.length}`}>{t}</li>)}
+      </ul>
     </div>
     <div class="grid grid--3" data-stagger>
       {skills.map((g) => (
@@ -23,12 +33,6 @@ import { skills, tools } from '../data/site';
           </ul>
         </div>
       ))}
-    </div>
-    <div class="tools" data-reveal>
-      <h3 class="tools__title">Tools I work in</h3>
-      <ul class="chips">
-        {tools.map((t) => <li class="chip">{t}</li>)}
-      </ul>
     </div>
   </div>
 </section>

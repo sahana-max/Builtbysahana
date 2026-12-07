@@ -5,6 +5,7 @@ import { hero, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__panel" aria-hidden="true"></div>
   <div class="hero__shapes" aria-hidden="true">
     <span class="shape shape--1"></span>
     <span class="shape shape--2"></span>
@@ -12,11 +13,13 @@ import Icon from './Icon.astro';
   </div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow" data-hero-fade><span class="dot"></span>{hero.eyebrow}</p>
+      <p class="eyebrow" data-hero-fade>{hero.eyebrow}</p>
       <h1 id="hero-title" class="hero__title">
-        <span class="line-mask"><span class="line" data-hero-line>{hero.lineOne}</span></span>
-        <span class="line-mask line-mask--sub"><span class="line" data-hero-line>{hero.lineTwo}</span></span>
+        <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
+        <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
+        <span class="visually-hidden"> - {hero.lineTwo}</span>
       </h1>
+      <p class="hero__sub" aria-hidden="true" data-hero-fade>{hero.lineTwo}</p>
       <p class="hero__roles" data-hero-fade>
         <span class="hero__roles-label">I am a</span>
         <span class="role-switcher" data-roles>
@@ -27,13 +30,25 @@ import Icon from './Icon.astro';
       </p>
       <p class="hero__tagline" data-hero-fade>{site.tagline}</p>
       <div class="hero__cta" data-hero-fade>
-        <a href={site.cvFile} class="btn btn--primary" download data-magnetic><Icon name="download" size={20} />Download CV</a>
+        <a href={site.cvFile} class="btn btn--dark" download data-magnetic><Icon name="download" size={20} />Download CV</a>
         <a href="#contact" class="btn btn--ghost" data-magnetic>Hire me<Icon name="arrow" size={20} /></a>
       </div>
+      <ul class="socials" data-hero-fade aria-label="Social links">
+        <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
+        <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
+        <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
+      </ul>
     </div>
     <div class="hero__media" data-hero-media>
       <div class="hero__photo">
-        <Image src={profile} alt={hero.imageAlt} widths={[400, 640, 800]} sizes="(min-width: 900px) 420px, 80vw" loading="eager" fetchpriority="high" />
+        <Image src={profile} alt={hero.imageAlt} widths={[400, 640, 800]} sizes="(min-width: 900px) 440px, 80vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="hero__seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="hero__seal-ring">
+          <defs><path id="seal" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+          <text><textPath href="#seal" startOffset="0" textLength="284" lengthAdjust="spacing">YEARS OF EXPERIENCE • YEARS OF EXPERIENCE •</textPath></text>
+        </svg>
+        <span class="hero__seal-num">6+</span>
       </div>
       <p class="hero__badge"><strong>{site.location}</strong><span>{site.timezone}</span></p>
     </div>
@@ -41,7 +56,7 @@ import Icon from './Icon.astro';
   <div class="container">
     <ul class="stats" aria-label="Career highlights" data-stagger>
       {hero.stats.map((s) => (
-        <li class="stat card">
+        <li class="stat">
           <span class="stat__value"><span data-count={s.value}>{s.value}</span>{s.suffix}</span>
           <span class="stat__label">{s.label}</span>
         </li>

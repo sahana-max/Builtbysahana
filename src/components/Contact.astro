@@ -2,26 +2,26 @@
 import { contact, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
-<section class="section" id="contact" aria-labelledby="contact-title">
+<section class="section section--dark" id="contact" aria-labelledby="contact-title">
   <div class="container split">
     <div data-reveal>
       <p class="kicker">Contact</p>
-      <h2 id="contact-title">{contact.heading}</h2>
+      <h2 id="contact-title" class="contact__title">{contact.heading}</h2>
       <p class="lead-p">{contact.text}</p>
+      <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>
       <ul class="contact-list">
-        <li><a href={`mailto:${site.email}`}><Icon name="mail" size={20} />{site.email}</a></li>
         <li><a href={`tel:${site.phoneHref}`}><Icon name="phone" size={20} />{site.phone}</a></li>
         <li><a href={site.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" size={20} />WhatsApp</a></li>
         <li><a href={site.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" size={20} />LinkedIn</a></li>
         <li><a href={site.github} rel="noopener" target="_blank"><Icon name="github" size={20} />GitHub</a></li>
       </ul>
     </div>
-    <form class="card form" data-contact-form data-action={site.form.action} data-email={site.email} data-reveal novalidate>
+    <form class="form" data-contact-form data-action={site.form.action} data-email={site.email} data-reveal novalidate>
       {site.form.accessKey && <input type="hidden" name="access_key" value={site.form.accessKey} />}
       <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label>Name<input type="text" name="name" autocomplete="name" required /></label>
       <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
       <button class="btn btn--primary" type="submit" data-magnetic>Send message<Icon name="arrow" size={20} /></button>
       <p class="form__status" role="status" aria-live="polite" data-form-status></p>
     </form>

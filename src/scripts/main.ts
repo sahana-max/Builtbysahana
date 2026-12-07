@@ -10,16 +10,6 @@ const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document)
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 
 /* ---------- Works with or without motion ---------- */
-function initTheme() {
-  const root = document.documentElement;
-  $('[data-theme-toggle]')?.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch { /* ignore */ }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0A0F1F' : '#F6F7FB');
-  });
-}
-
 function initSlider() {
   const slider = $('[data-slider]');
   if (!slider) return;
@@ -186,9 +176,20 @@ function initScrollAnimations() {
     gsap.from(bar, { scaleX: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: bar, start: 'top 92%', once: true } });
   });
   const tl = $('[data-timeline]');
-  const line = $('.timeline__line');
+  const line = $('.path__line');
   if (tl && line) {
-    gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 70%', scrub: true } });
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    });
+    mm.add('(max-width: 899px)', () => {
+      gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 70%', scrub: true } });
+    });
+  }
+  const track = $('.marquee__track');
+  if (track) {
+    gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+    gsap.to(track, { x: '-=120', ease: 'none', scrollTrigger: { trigger: track, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
   }
 }
 
@@ -217,7 +218,6 @@ function initMagneticAndCursor() {
 }
 
 /* ---------- Boot ---------- */
-initTheme();
 initSlider();
 initForm();
 

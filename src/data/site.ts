@@ -37,7 +37,7 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: 'Available for new opportunities',
+  eyebrow: 'Hello, I am',
   lineOne: 'Sahana Kaushar',
   lineTwo: 'WordPress Developer turned Customer Success Manager',
   roles: ['Customer Success Manager', 'SEO Specialist', 'WordPress Developer'],
@@ -211,6 +211,16 @@ export const testimonials = [
     name: 'Colleague name',
     role: 'Engineering Manager, Company',
   },
+];
+
+// Floating bubbles beside the About text
+export const aboutBubbles = ['Technical SEO', 'Customer Success', 'WordPress', 'Client Comms'];
+
+// TODO: replace with your real certifications (placeholder copy)
+export const certifications = [
+  { year: '2024', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
+  { year: '2023', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
+  { year: '2022', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
 ];
 
 export const resume = {

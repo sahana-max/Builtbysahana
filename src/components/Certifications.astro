@@ -1,0 +1,17 @@
+---
+import { certifications } from '../data/site';
+---
+<section class="section" id="certifications" aria-labelledby="cert-title">
+  <div class="container">
+    <h2 id="cert-title" class="center" data-reveal>Certified in what I love</h2>
+    <ul class="certs" data-stagger>
+      {certifications.map((c, i) => (
+        <li class={`cert ${i === 1 ? 'cert--dark' : ''}`}>
+          <p class="cert__meta"><span>{c.year}</span><span>{c.issuer}</span></p>
+          <h3>{c.title}</h3>
+          <p class="cert__note">{c.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,25 +1,22 @@
 ---
 import { experience } from '../data/site';
 ---
-<section class="section" id="experience" aria-labelledby="exp-title">
+<section class="section section--mint" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <div class="section__head" data-reveal>
-      <p class="kicker">Journey</p>
-      <h2 id="exp-title">Experience</h2>
-    </div>
-    <ol class="timeline" data-timeline>
-      <span class="timeline__line" aria-hidden="true"></span>
-      {experience.map((e) => (
-        <li class="timeline__item" data-reveal>
-          <span class="timeline__dot" aria-hidden="true"></span>
-          <div class="card">
-            <p class="timeline__period">{e.period}</p>
+    <h2 id="exp-title" class="center" data-reveal>The path I've taken</h2>
+    <ol class="path" data-timeline>
+      <li class="path__line" aria-hidden="true"></li>
+      {experience.map((e, i) => (
+        <li class={`path__item path__item--${i % 2 ? 'down' : 'up'}`} style={`--col:${i + 1}`} data-reveal>
+          <span class="path__dot" aria-hidden="true"></span>
+          <article class="path__card">
+            <p class="path__period">{e.period}</p>
             <h3>{e.role}</h3>
-            <p class="timeline__company">{e.company}</p>
+            <p class="path__company">{e.company}</p>
             <ul class="bullets">
               {e.points.map((p) => <li>{p}</li>)}
             </ul>
-          </div>
+          </article>
         </li>
       ))}
     </ol>
