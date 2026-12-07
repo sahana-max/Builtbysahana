@@ -62,7 +62,7 @@ export const hero = {
 export const about = {
   heading: 'From building websites to caring for the people behind them',
   paragraphs: [
-    'I started my journey in 2019 as a WordPress developer, building themes and plugins, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
+    'I started my journey in 2019 as a WordPress developer, building and customising WordPress sites, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
     'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me towards customer success.',
     'Since October 2026 I have been a Customer Success Manager, handling support tickets and email, day-to-day client communication, onboarding, retention and escalations. Because I have built the sites I now support, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
   ],
@@ -77,7 +77,7 @@ export const services = [
   {
     icon: 'code',
     title: 'Web development',
-    text: 'Custom WordPress themes and plugins, Elementor and Gutenberg builds and WooCommerce stores, built to be easy to support.',
+    text: 'WordPress sites, Elementor and Gutenberg builds and WooCommerce stores, built to be easy to support.',
   },
   {
     icon: 'search',
@@ -101,7 +101,7 @@ export const skills = [
   {
     group: 'Web development',
     items: [
-      { name: 'Themes & plugins', level: 92 },
+      { name: 'WordPress sites & themes', level: 92 },
       { name: 'WooCommerce', level: 86 },
       { name: 'Speed optimisation', level: 88 },
     ],
@@ -129,8 +129,8 @@ export const tools = [
   'Elementor',
   'Gutenberg',
   'WooCommerce',
-  'PHP', // TODO: confirm/add your real stack
-  'JavaScript',
+  'JavaScript', // TODO: confirm/add your real stack
+
   'HTML & CSS',
   'Git',
   'Helpdesk tool', // TODO: e.g. Zendesk, Freshdesk, Help Scout
@@ -144,7 +144,7 @@ export const experience = [
     company: 'Livasys Private Limited',
     period: '2019 - 2020',
     points: [
-      'Started my career building and customising WordPress sites, themes and plugins.',
+      'Started my career building and customising WordPress sites and themes.',
       'Learned the foundations of delivery: requirements, debugging and client feedback.',
     ],
   },
@@ -153,7 +153,7 @@ export const experience = [
     company: 'Seahawk Media Pvt Ltd',
     period: '2021 - 2024',
     points: [
-      'Built custom themes and plugins, Elementor and Gutenberg sites, and WooCommerce stores.',
+      'Built WordPress sites with custom themes, Elementor and Gutenberg, and WooCommerce stores.',
       'Handled bug fixing, maintenance and client change requests end to end.',
     ],
   },
@@ -203,10 +203,10 @@ export const caseStudies = [
   },
   {
     tag: 'Development',
-    title: 'Custom plugin that automated a manual client workflow',
-    summary: 'Replaced a repetitive manual process with a small, well-documented WordPress plugin.',
-    detail: 'Scoped with the client, built, tested and handed over with a short support guide.',
-    metric: '10 hrs/week saved',
+    title: 'Zero-downtime migration of a client WordPress site',
+    summary: 'Planned, tested and cut over a site to new hosting without interrupting the business.',
+    detail: 'Staging first, full backups, a DNS plan and a post-launch checklist shared with the client.',
+    metric: '0 min downtime',
   },
 ];
 
