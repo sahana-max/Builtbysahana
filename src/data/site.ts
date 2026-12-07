@@ -80,11 +80,6 @@ export const services = [
   },
   {
     icon: 'search',
-    title: 'Maintenance & performance',
-    text: 'Bug fixing, updates, security and speed optimisation that keep sites fast, stable and calm.',
-  },
-  {
-    icon: 'search',
     title: 'On-page & schema implementation',
     text: 'Implementing on-page changes (titles, headings, internal links, content structure) and adding structured data (schema) to client sites.',
   },
