@@ -239,13 +239,6 @@ export const testimonials = [
 // Floating bubbles beside the About text
 export const aboutBubbles = ['Web Development', 'Customer Success', 'WordPress', 'Client Support'];
 
-// TODO: replace with your real certifications (placeholder copy)
-export const certifications = [
-  { year: '2024', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
-  { year: '2023', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
-  { year: '2022', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
-];
-
 export const education = {
   degree: 'B.Tech in Computer Science and Engineering',
   school: 'Central Institute of Technology, Kokrajhar',
