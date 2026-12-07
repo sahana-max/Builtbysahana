@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
-      <p class="hero__hello" data-hero-fade><span class="hero__rule" aria-hidden="true"></span>Hello, I'm</p>
+      <p class="hero__hello" data-hero-fade><span class="hero__rule" aria-hidden="true"></span>Hello, I'm<span class="hero__wave" aria-hidden="true">✌️</span></p>
       <h1 id="hero-title" class="hero__title">
         <span class="line-mask"><span class="line" data-hero-line><span class="hero__initial">S</span>ahana</span></span>
         <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
@@ -22,26 +22,25 @@ import Icon from './Icon.astro';
         <span class="hero__role-sep" aria-hidden="true">|</span>
         <span>Based in Assam, India</span>
       </p>
-      <p class="hero__lead" data-hero-fade>{hero.cards.about}</p>
       <div class="hero__actions" data-hero-fade>
-        <a class="btn btn--dark" href="#contact" data-magnetic>Let's talk<Icon name="up" size={18} /></a>
-        <a class="btn btn--ghost" href="#work" data-magnetic>My work<Icon name="up" size={18} /></a>
+        <a class="btn btn--dark" href="#contact">Let's Talk<Icon name="up" size={18} /></a>
+        <a class="btn btn--ghost" href="#work">My Work<Icon name="up" size={18} /></a>
       </div>
       <div class="hero__meta" data-hero-fade>
         <p class="hero__stat"><strong>{hero.stats[0].value}{hero.stats[0].suffix}</strong><span>{hero.stats[0].label}</span></p>
         <span class="hero__divider" aria-hidden="true"></span>
         <ul class="socials" aria-label="Social links">
-          <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
-          <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
-          <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
-          <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a></li>
+          <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={24} /></a></li>
+          <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={24} /></a></li>
+          <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={24} /></a></li>
+          <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={24} /></a></li>
         </ul>
       </div>
     </div>
 
-    <div class="hero__visual" data-hero-media>
-      <div class="hero__shape" aria-hidden="true"></div>
-      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 520px, 90vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+    <div class="hero__visual">
+      <div class="hero__shape" aria-hidden="true" data-hero-fade><span class="hero__sign">Sahana Kaushar</span></div>
+      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 560px, 90vw" format="webp" quality={82} loading="eager" fetchpriority="high" data-hero-fade />
       <a class="hero__seal" href="#contact" aria-label="Contact me" data-hero-fade>
         <svg viewBox="0 0 160 160" class="hero__seal-ring" aria-hidden="true">
           <defs><path id="seal" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
