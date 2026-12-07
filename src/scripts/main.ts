@@ -15,15 +15,22 @@ function initMenu() {
   const menu = $('[data-menu]');
   const nav = $('[data-nav]');
   if (!btn || !menu) return;
-  const set = (open: boolean) => {
+  let open = false;
+  const set = (next: boolean) => {
+    open = next;
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.hidden = !open;
+    menu.classList.toggle('is-open', open);
+    menu.toggleAttribute('inert', !open);
+    nav?.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) lenis?.stop(); else lenis?.start();
   };
-  btn.addEventListener('click', () => set(menu.hidden));
-  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
-  document.addEventListener('click', (e) => { if (!menu.hidden && !(e.target as Element).closest('[data-nav]')) set(false); });
+  btn.addEventListener('click', () => set(!open));
+  // capture: close (and restart smooth scroll) before the anchor's own scroll handler runs
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches && open) set(false); });
   const solid = () => nav?.classList.toggle('is-solid', scrollY > 40);
   solid();
   addEventListener('scroll', solid, { passive: true });

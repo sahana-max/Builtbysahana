@@ -17,11 +17,29 @@ import Icon from './Icon.astro';
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav id="site-menu" class="nav__menu" aria-label="Mobile" hidden data-menu>
+</header>
+<div id="site-menu" class="mmenu" role="dialog" aria-modal="true" aria-label="Menu" data-menu inert>
+  <div class="mmenu__glow" aria-hidden="true"></div>
+  <nav aria-label="Mobile" class="mmenu__nav">
     <ul>
-      {nav.map((l) => (
-        <li><a href={l.href}>{l.label}</a></li>
+      {nav.map((l, i) => (
+        <li style={`--i:${i}`}>
+          <a href={l.href}>
+            <span class="mmenu__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="mmenu__label">{l.label}</span>
+            <Icon name="up" size={26} />
+          </a>
+        </li>
       ))}
     </ul>
   </nav>
-</header>
+  <div class="mmenu__foot" style={`--i:${nav.length}`}>
+    <a class="mmenu__mail" href={`mailto:${site.email}`}>{site.email}</a>
+    <ul class="mmenu__social" aria-label="Social links">
+      <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={22} /></a></li>
+      <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={22} /></a></li>
+      <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={22} /></a></li>
+    </ul>
+    <a class="btn btn--primary mmenu__cta" href="#contact">Let's talk<Icon name="up" size={18} /></a>
+  </div>
+</div>
