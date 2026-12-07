@@ -297,3 +297,12 @@ section[id] { scroll-margin-top: var(--s2); }
 .edu__icon { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--ink); }
 .edu__label { font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
 .edu h3 { margin: 2px 0; }
+
+/* ---------- Mobile spacing: 40px top/bottom, 15px left/right ---------- */
+@media (max-width: 639px) {
+  .section, .section--dark { padding-block: 40px; }
+  .container, .nav__bar, .hero__inner, .stats-band { width: calc(100% - 30px); }
+  .hero__inner { padding-bottom: 40px; }
+  .stats-band { padding-block: 40px 0; }
+  .footer { padding-block: 40px; }
+}
