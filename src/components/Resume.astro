@@ -1,0 +1,15 @@
+---
+import { resume, site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id="resume" aria-labelledby="resume-title">
+  <div class="container">
+    <div class="card resume" data-reveal>
+      <div>
+        <h2 id="resume-title">{resume.heading}</h2>
+        <p>{resume.text}</p>
+      </div>
+      <a href={site.cvFile} class="btn btn--primary" download data-magnetic><Icon name="download" size={20} />Download CV</a>
+    </div>
+  </div>
+</section>

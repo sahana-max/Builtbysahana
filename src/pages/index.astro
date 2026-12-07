@@ -1,7 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Preloader from '../components/Preloader.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Skills from '../components/Skills.astro';
+import Experience from '../components/Experience.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Resume from '../components/Resume.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
 ---
-<Layout title="Built by Sahana">
-  <h1 class="text-4xl font-bold">Hi, I'm Sahana.</h1>
-  <p class="mt-4 text-lg text-slate-600">I build things for the web.</p>
+<Layout>
+  <Preloader />
+  <div class="cursor" aria-hidden="true"></div>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <About />
+    <Services />
+    <Skills />
+    <Experience />
+    <CaseStudies />
+    <Testimonials />
+    <Resume />
+    <Contact />
+  </main>
+  <Footer />
 </Layout>

@@ -1,0 +1,21 @@
+---
+import { services } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="kicker">What I do</p>
+      <h2 id="services-title">Services</h2>
+    </div>
+    <ul class="grid grid--4" data-stagger>
+      {services.map((s) => (
+        <li class="card service">
+          <span class="service__icon"><Icon name={s.icon} size={28} /></span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { about } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container split">
+    <div data-reveal>
+      <p class="kicker">About me</p>
+      <h2 id="about-title">{about.heading}</h2>
+    </div>
+    <div class="stack" data-stagger>
+      {about.paragraphs.map((p) => <p class="lead-p">{p}</p>)}
+      <ul class="checklist card">
+        {about.highlights.map((h) => (
+          <li><Icon name="check" size={20} /><span>{h}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

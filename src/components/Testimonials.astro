@@ -1,0 +1,26 @@
+---
+import { testimonials } from '../data/site';
+import Icon from './Icon.astro';
+---
+<section class="section" id="testimonials" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="section__head section__head--row" data-reveal>
+      <div>
+        <p class="kicker">Kind words</p>
+        <h2 id="testi-title">Testimonials</h2>
+      </div>
+      <div class="slider-controls">
+        <button class="icon-btn" type="button" data-slide="-1" aria-label="Previous testimonial"><Icon name="left" size={20} /></button>
+        <button class="icon-btn" type="button" data-slide="1" aria-label="Next testimonial"><Icon name="right" size={20} /></button>
+      </div>
+    </div>
+    <ul class="slider" data-slider tabindex="0" aria-label="Testimonials">
+      {testimonials.map((t) => (
+        <li class="card quote">
+          <blockquote>{t.quote}</blockquote>
+          <p class="quote__by"><strong>{t.name}</strong><span>{t.role}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

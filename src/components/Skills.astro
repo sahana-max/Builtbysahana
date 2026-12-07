@@ -1,0 +1,34 @@
+---
+import { skills, tools } from '../data/site';
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="kicker">Toolkit</p>
+      <h2 id="skills-title">Skills</h2>
+    </div>
+    <div class="grid grid--3" data-stagger>
+      {skills.map((g) => (
+        <div class="card">
+          <h3>{g.group}</h3>
+          <ul class="bars">
+            {g.items.map((i) => (
+              <li>
+                <div class="bar__head"><span>{i.name}</span><span>{i.level}%</span></div>
+                <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}>
+                  <span class="bar__fill" style={`width:${i.level}%`}></span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="tools" data-reveal>
+      <h3 class="tools__title">Tools I work in</h3>
+      <ul class="chips">
+        {tools.map((t) => <li class="chip">{t}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+import { caseStudies } from '../data/site';
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <p class="kicker">Selected work</p>
+      <h2 id="work-title">Case studies</h2>
+    </div>
+    <ul class="grid grid--2" data-stagger>
+      {caseStudies.map((c) => (
+        <li>
+          <article class="card case" tabindex="0">
+            <span class="chip chip--accent">{c.tag}</span>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
+            <div class="case__reveal">
+              <p>{c.detail}</p>
+              <strong class="case__metric">{c.metric}</strong>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

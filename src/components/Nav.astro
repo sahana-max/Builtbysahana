@@ -1,0 +1,23 @@
+---
+import { nav, site } from '../data/site';
+import Icon from './Icon.astro';
+---
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>SK<span>.</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        {nav.map((l) => (
+          <li><a href={l.href} data-nav-link>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme">
+        <span class="icon-sun"><Icon name="sun" size={20} /></span>
+        <span class="icon-moon"><Icon name="moon" size={20} /></span>
+      </button>
+      <a href="#contact" class="btn btn--primary btn--sm" data-magnetic>Hire me</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+---
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; {year} {site.name}. Based in {site.location}.</p>
+    <ul class="footer__links">
+      {nav.slice(0, 4).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
