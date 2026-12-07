@@ -5,7 +5,7 @@
 
 export const startYear = 2019; // career start
 export const csmSince = 'October 2026';
-export const yearsExperience = new Date().getFullYear() - startYear;
+export const yearsExperience = 6; // shown as "6+ years"
 
 export const site = {
   url: 'https://sahanakaushar.com', // TODO: your real domain (also in astro.config.mjs + public/robots.txt)
