@@ -1,11 +1,11 @@
 /* ---------- Design tokens (swap the palette here) ---------- */
 :root {
-  --primary: #FFB27A;        /* orange accent */
-  --primary-hover: #FF9F5A;
-  --primary-dark: #F08A3E;
+  --primary: #FF8059;        /* orange accent */
+  --primary-hover: #FF6B3D;
+  --primary-dark: #E8603A;
   --ink: #181d19;            /* headings, dark surfaces */
   --body: #5a625d;           /* body text (AA on white) */
-  --accent-ink: #A8420A;     /* accent for small text on white (AA) */
+  --accent-ink: #B3380F;     /* accent for small text on white (AA) */
   --bg: #ffffff;
   --tint: #ecf5fb;           /* light blue-grey sections */
   --border: #e1ebf1;
@@ -43,7 +43,7 @@ section[id] { scroll-margin-top: var(--s2); }
 .container { width: min(100% - 2 * var(--s3), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--s12); position: relative; }
 .section--tint { background: var(--tint); }
-.section--mint { background: linear-gradient(180deg, var(--primary), #FFE6D1); }
+.section--mint { background: linear-gradient(180deg, var(--primary), #FFE0D6); }
 .section--dark { background: var(--ink); color: #c9d1cc; }
 .section--dark h2, .section--dark h3 { color: #fff; }
 .center { text-align: center; margin-bottom: var(--s8); }
