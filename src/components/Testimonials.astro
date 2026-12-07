@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { testimonials } from '../data/site';
+const avatars = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/placeholders/avatar-*.svg', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 import Icon from './Icon.astro';
 ---
 <section class="section" id="testimonials" aria-labelledby="testi-title">
@@ -15,10 +17,13 @@ import Icon from './Icon.astro';
       </div>
     </div>
     <ul class="slider" data-slider tabindex="0" aria-label="Testimonials">
-      {testimonials.map((t) => (
+      {testimonials.map((t, i) => (
         <li class="card quote">
           <blockquote>{t.quote}</blockquote>
-          <p class="quote__by"><strong>{t.name}</strong><span>{t.role}</span></p>
+          <div class="quote__person">
+            {avatars[i] && <Image class="quote__avatar" src={avatars[i]} alt={`Photo placeholder of ${t.name}`} width={48} height={48} loading="lazy" />}
+            <p class="quote__by"><strong>{t.name}</strong><span>{t.role}</span></p>
+          </div>
         </li>
       ))}
     </ul>

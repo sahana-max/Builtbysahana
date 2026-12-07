@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { caseStudies } from '../data/site';
+const imgs = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/placeholders/case-*.svg', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
 ---
 <section class="section" id="work" aria-labelledby="work-title">
   <div class="container">
@@ -8,9 +10,10 @@ import { caseStudies } from '../data/site';
       <h2 id="work-title">Case studies</h2>
     </div>
     <ul class="grid grid--2" data-stagger>
-      {caseStudies.map((c) => (
+      {caseStudies.map((c, i) => (
         <li>
           <article class="card case" tabindex="0">
+            {imgs[i] && <Image class="case__img" src={imgs[i]} alt={`Placeholder illustration for case study: ${c.title}`} widths={[480, 800]} sizes="(min-width: 900px) 560px, 90vw" loading="lazy" />}
             <span class="chip chip--accent">{c.tag}</span>
             <h3>{c.title}</h3>
             <p>{c.summary}</p>

@@ -221,3 +221,8 @@ section[id] { scroll-margin-top: var(--s2); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------- Placeholder imagery ---------- */
+.case__img { height: auto; width: calc(100% + 2 * var(--s4)); max-width: none; margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) 0; aspect-ratio: 16 / 8; object-fit: cover; }
+.quote__person { display: flex; align-items: center; gap: var(--s2); }
+.quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
