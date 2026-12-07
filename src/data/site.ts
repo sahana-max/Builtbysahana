@@ -102,7 +102,6 @@ export const skills = [
       { name: 'Figma to WordPress conversion', level: 90 },
       { name: 'Template design', level: 90 },
       { name: 'WooCommerce', level: 86 },
-      { name: 'Speed optimisation', level: 88 },
       { name: 'On-page implementation', level: 88 },
       { name: 'Schema implementation', level: 86 },
     ],
@@ -166,7 +165,6 @@ export const experience = [
     company: 'Seahawk Media Pvt Ltd',
     period: '2025 - 2026',
     points: [
-      'Led speed optimisation work and Core Web Vitals improvements.',
       'Converted Figma designs into WordPress sites and implemented on-page changes and schema (structured data) on client sites.',
       'Owned complex builds and technical decisions on client projects.',
     ],
