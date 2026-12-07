@@ -10,11 +10,11 @@ export const yearsExperience = new Date().getFullYear() - startYear;
 export const site = {
   url: 'https://sahanakaushar.com', // TODO: your real domain (also in astro.config.mjs + public/robots.txt)
   name: 'Sahana Kaushar',
-  title: 'Sahana Kaushar | Customer Success Manager & SEO Specialist',
+  title: 'Sahana Kaushar | Web Developer & Customer Success Manager',
   description:
-    'Sahana Kaushar is a Customer Success Manager and SEO specialist from Assam, India. WordPress developer since 2019, now leading SEO, support and client success.',
+    'Sahana Kaushar is a web developer and Customer Success Manager from Assam, India. WordPress developer since 2019, now helping clients succeed through onboarding, support and retention.',
   tagline:
-    'I turn WordPress engineering experience into calm, data-led customer success and search growth.',
+    'I combine hands-on web development with calm, proactive customer success.',
   location: 'Assam, India',
   timezone: 'IST (UTC+05:30)',
   email: 'sahanakaushar221@gmail.com',
@@ -42,42 +42,47 @@ export const nav = [
 export const hero = {
   eyebrow: 'Hello, I am',
   lineOne: 'Sahana Kaushar',
-  lineTwo: 'WordPress Developer turned Customer Success Manager',
-  roles: ['Customer Success Manager', 'SEO Specialist', 'WordPress Developer'],
+  lineTwo: 'Web Developer & Customer Success Manager',
+  roles: ['Customer Success Manager', 'Web Developer', 'WordPress Developer'],
   // TODO: replace placeholder stats with your real numbers
   stats: [
     { value: yearsExperience, suffix: '+', label: 'Years of experience' },
     { value: 120, suffix: '+', label: 'Clients supported' },
-    { value: 85, suffix: '+', label: 'SEO audits delivered' },
+    { value: 85, suffix: '+', label: 'Websites built & maintained' },
     { value: 2500, suffix: '+', label: 'Tickets resolved' },
   ],
-  imageAlt: 'Sahana Kaushar, Customer Success Manager and SEO specialist, smiling in a houndstooth blazer',
+  imageAlt: 'Sahana Kaushar, web developer and Customer Success Manager, smiling in a houndstooth blazer',
   cards: {
-    about: 'WordPress developer since 2019, now helping clients grow through SEO, support and success.',
-    focus: 'Technical SEO, support and client retention, backed by real development know-how.',
-    invite: 'Have a question about SEO, support or your site? Feel free to get in touch.',
+    about: 'Web and WordPress developer since 2019, now helping clients succeed through support and care.',
+    focus: 'Client support, onboarding and retention, backed by hands-on web development.',
+    invite: 'Have a question about your site or a project? Feel free to get in touch.',
   },
 };
 
 export const about = {
-  heading: 'From shipping code to growing customers',
+  heading: 'From building websites to caring for the people behind them',
   paragraphs: [
     'I started my journey in 2019 as a WordPress developer, building themes and plugins, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
-    'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me into SEO and, today, into customer success.',
-    'Since October 2026 I have been a Customer Success Manager, owning all SEO work, the support queue and the client relationship. Because I have built the sites I now optimise, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
+    'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me towards customer success.',
+    'Since October 2026 I have been a Customer Success Manager, handling support tickets and email, day-to-day client communication, onboarding, retention and escalations. Because I have built the sites I now support, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
   ],
   highlights: [
-    'Developer depth, so technical SEO fixes are scoped honestly',
+    'Developer depth, so I understand the problem behind the ticket',
     'Clear, calm client communication, even during escalations',
-    'Reporting that connects search data to business outcomes',
+    'Proactive onboarding and retention, not just reactive support',
   ],
 };
 
 export const services = [
   {
+    icon: 'code',
+    title: 'Web development',
+    text: 'Custom WordPress themes and plugins, Elementor and Gutenberg builds and WooCommerce stores, built to be easy to support.',
+  },
+  {
     icon: 'search',
-    title: 'SEO management',
-    text: 'On-page and technical SEO, full audits and clear monthly reporting powered by Google Search Console and GA4.',
+    title: 'Maintenance & performance',
+    text: 'Bug fixing, updates, security and speed optimisation that keep sites fast, stable and calm.',
   },
   {
     icon: 'inbox',
@@ -89,20 +94,16 @@ export const services = [
     title: 'Client success & retention',
     text: 'Onboarding, check-ins, escalation handling and proactive recommendations that keep clients growing with you.',
   },
-  {
-    icon: 'code',
-    title: 'WordPress development',
-    text: 'Themes, plugins, WooCommerce, speed optimisation and ongoing maintenance, built the way a CSM would want it supported.',
-  },
 ];
 
+// TODO: adjust the levels to match your real strengths
 export const skills = [
   {
-    group: 'SEO',
+    group: 'Web development',
     items: [
-      { name: 'On-page SEO', level: 92 },
-      { name: 'Technical SEO & audits', level: 90 },
-      { name: 'Reporting (GSC + GA4)', level: 88 },
+      { name: 'Themes & plugins', level: 92 },
+      { name: 'WooCommerce', level: 86 },
+      { name: 'Speed optimisation', level: 88 },
     ],
   },
   {
@@ -114,25 +115,24 @@ export const skills = [
     ],
   },
   {
-    group: 'WordPress / Dev',
+    group: 'Support & collaboration',
     items: [
-      { name: 'Themes & plugins', level: 92 },
-      { name: 'WooCommerce', level: 86 },
-      { name: 'Speed optimisation', level: 88 },
+      { name: 'Troubleshooting & bug fixing', level: 92 },
+      { name: 'Documentation', level: 85 },
+      { name: 'Cross-team collaboration', level: 88 },
     ],
   },
 ];
 
 export const tools = [
-  'Google Search Console',
-  'GA4',
   'WordPress',
   'Elementor',
   'Gutenberg',
   'WooCommerce',
-  'Yoast SEO',
-  'Rank Math',
-  'Screaming Frog',
+  'PHP', // TODO: confirm/add your real stack
+  'JavaScript',
+  'HTML & CSS',
+  'Git',
   'Helpdesk tool', // TODO: e.g. Zendesk, Freshdesk, Help Scout
   'CRM', // TODO: e.g. HubSpot, Zoho
 ];
@@ -140,13 +140,13 @@ export const tools = [
 // TODO: replace placeholder roles, companies and dates with your real history
 export const experience = [
   {
-    role: 'Customer Success Manager (SEO-focused)',
+    role: 'Customer Success Manager',
     company: 'Your current company',
     period: 'October 2026 - Present',
     points: [
-      'Own all SEO work: on-page, technical, audits, reporting in Google Search Console and GA4.',
-      'Manage support tickets and email, plus day-to-day client communication.',
-      'Lead onboarding, retention and escalations for a portfolio of clients.',
+      'Handle support tickets and email, resolving issues end to end.',
+      'Run day-to-day client communication, onboarding and retention.',
+      'Manage escalations and turn client feedback into improvements.',
     ],
   },
   {
@@ -163,13 +163,6 @@ export const experience = [
 
 // TODO: replace placeholder metrics with your real, verifiable results
 export const caseStudies = [
-  {
-    tag: 'Technical SEO',
-    title: 'Technical SEO audit that lifted organic traffic by 38%',
-    summary: 'Fixed crawl waste, duplicate content and indexation gaps across a 400-page site.',
-    detail: 'Crawled with Screaming Frog, prioritised fixes by impact, tracked recovery in Search Console.',
-    metric: '+38% organic traffic',
-  },
   {
     tag: 'Support',
     title: 'Cut ticket response time by 45%',
@@ -188,15 +181,22 @@ export const caseStudies = [
     tag: 'Retention',
     title: 'Onboarding revamp that improved 90-day retention',
     summary: 'Built a structured onboarding path with check-ins and early-win reporting.',
-    detail: 'Clients saw their first SEO wins within weeks, which changed renewal conversations.',
+    detail: 'Clients saw their first wins within weeks, which changed renewal conversations.',
     metric: '+22% retention',
+  },
+  {
+    tag: 'Development',
+    title: 'Custom plugin that automated a manual client workflow',
+    summary: 'Replaced a repetitive manual process with a small, well-documented WordPress plugin.',
+    detail: 'Scoped with the client, built, tested and handed over with a short support guide.',
+    metric: '10 hrs/week saved',
   },
 ];
 
 // TODO: replace with real testimonials (placeholder copy)
 export const testimonials = [
   {
-    quote: 'Sahana explains technical SEO in a way our whole team understands, and the results speak for themselves.',
+    quote: 'Sahana explains technical problems in a way our whole team understands, and fixes land fast.',
     name: 'Client name',
     role: 'Marketing Lead, Company',
   },
@@ -213,7 +213,7 @@ export const testimonials = [
 ];
 
 // Floating bubbles beside the About text
-export const aboutBubbles = ['Technical SEO', 'Customer Success', 'WordPress', 'Client Comms'];
+export const aboutBubbles = ['Web Development', 'Customer Success', 'WordPress', 'Client Support'];
 
 // TODO: replace with your real certifications (placeholder copy)
 export const certifications = [
@@ -224,5 +224,5 @@ export const certifications = [
 
 export const contact = {
   heading: "Let's work together",
-  text: 'Have a project, a role or a question about SEO and customer success? Send a message and I will reply within one working day.',
+  text: 'Have a project, a role or a question about your website? Send a message and I will reply within one working day.',
 };
