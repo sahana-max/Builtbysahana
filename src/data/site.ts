@@ -12,10 +12,10 @@ export const site = {
   name: 'Sahana Kaushar',
   title: 'Sahana Kaushar | Web Developer & Customer Success Manager',
   description:
-    'Sahana Kaushar is a web developer and Customer Success Manager from Assam, India. WordPress developer since 2019, now helping clients succeed through onboarding, support and retention.',
+    'Sahana Kaushar is a web developer and Customer Success Manager from India. WordPress developer since 2019, now helping clients succeed through onboarding, support and retention.',
   tagline:
     'I combine hands-on web development with calm, proactive customer success.',
-  location: 'Assam, India',
+  location: 'India',
   timezone: 'IST (UTC+05:30)',
   email: 'sahanakaushar221@gmail.com',
   phone: '+91 6000367228',
@@ -223,7 +223,7 @@ export const aboutBubbles = ['Web Development', 'Customer Success', 'WordPress',
 export const education = {
   degree: 'B.Tech in Computer Science and Engineering',
   school: 'Central Institute of Technology, Kokrajhar',
-  place: 'Assam, India',
+  place: 'India',
   // TODO: add your graduation year
 };
 

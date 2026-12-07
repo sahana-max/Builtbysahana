@@ -18,9 +18,9 @@ const jsonLd = {
   description,
   email: `mailto:${site.email}`,
   telephone: site.phone,
-  address: { '@type': 'PostalAddress', addressRegion: 'Assam', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
   knowsAbout: ['Customer Success', 'Web Development', 'WordPress', 'WooCommerce', 'Technical Support', 'Client Onboarding', 'On-page SEO implementation', 'Schema markup', 'Rank Math SEO'],
-  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school, address: { '@type': 'PostalAddress', addressLocality: 'Kokrajhar', addressRegion: 'Assam', addressCountry: 'IN' } },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school, address: { '@type': 'PostalAddress', addressLocality: 'Kokrajhar', addressCountry: 'IN' } },
   sameAs: [site.linkedin, site.github],
 };
 ---
