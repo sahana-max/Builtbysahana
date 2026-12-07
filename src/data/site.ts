@@ -90,13 +90,8 @@ export const services = [
   },
   {
     icon: 'inbox',
-    title: 'Ticket & email support',
-    text: 'Fast, friendly, well-documented responses. Every ticket ends with a fix and the customer knowing what happened.',
-  },
-  {
-    icon: 'users',
-    title: 'Client success & retention',
-    text: 'Onboarding, check-ins, escalation handling and proactive recommendations that keep clients growing with you.',
+    title: 'Ticket, email support & client success',
+    text: 'Fast, friendly, well-documented ticket and email responses, plus onboarding, check-ins, escalation handling and proactive recommendations that keep clients growing with you.',
   },
 ];
 
