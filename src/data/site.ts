@@ -61,9 +61,7 @@ export const hero = {
 export const about = {
   heading: 'From building websites to caring for the people behind them',
   paragraphs: [
-    'I started my journey in 2019 as a WordPress developer, building and customising WordPress sites, converting Figma designs into pixel-accurate WordPress sites, designing page and site templates, wrangling Elementor, Gutenberg and WooCommerce, implementing on-page changes and schema on client sites, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
-    'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me towards customer success.',
-    'Since October 2026 I have been a Customer Success Manager, handling support tickets and email, clients who use Rank Math SEO, day-to-day client communication, onboarding, retention and escalations. Because I have built the sites I now support, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
+    'I have been a WordPress developer since 2019, building sites, converting Figma designs and fixing what breaks. Since October 2026 I have been a Customer Success Manager, using that technical background to support clients clearly and calmly.',
   ],
   highlights: [
     'Developer depth, so I understand the problem behind the ticket',
