@@ -204,7 +204,7 @@ section[id] { scroll-margin-top: var(--s2); }
 .bullets { display: grid; gap: var(--s1); font-size: .96rem; }
 .bullets li { position: relative; padding-left: var(--s3); }
 .bullets li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-dark); }
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .path { padding-left: 0; grid-template-columns: repeat(var(--cols, 3), 1fr); grid-template-rows: auto 2px auto; column-gap: var(--s3); row-gap: 0; align-items: stretch; }
   .path__line { position: static; grid-column: 1 / -1; grid-row: 2; width: auto; height: 2px; transform-origin: left; }
   .path__item { grid-column: var(--col); }

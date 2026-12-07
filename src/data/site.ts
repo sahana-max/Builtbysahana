@@ -137,26 +137,43 @@ export const tools = [
   'CRM', // TODO: e.g. HubSpot, Zoho
 ];
 
-// TODO: replace placeholder roles, companies and dates with your real history
+// TODO: confirm role titles and the current company name; bullets are placeholders - edit freely
 export const experience = [
   {
-    role: 'Customer Success Manager',
-    company: 'Your current company',
+    role: 'Web Developer',
+    company: 'Livasys Private Limited',
+    period: '2019 - 2020',
+    points: [
+      'Started my career building and customising WordPress sites, themes and plugins.',
+      'Learned the foundations of delivery: requirements, debugging and client feedback.',
+    ],
+  },
+  {
+    role: 'Web Developer',
+    company: 'Current company', // TODO: add the company name
+    period: '2021 - 2024',
+    points: [
+      'Built custom themes and plugins, Elementor and Gutenberg sites, and WooCommerce stores.',
+      'Handled bug fixing, maintenance and client change requests end to end.',
+    ],
+  },
+  {
+    role: 'Senior Web Developer',
+    company: 'Current company', // TODO: add the company name
+    period: '2025 - 2026',
+    points: [
+      'Led speed optimisation work and Core Web Vitals improvements.',
+      'Owned complex builds and technical decisions on client projects.',
+    ],
+  },
+  {
+    role: 'SE Customer Success Manager', // TODO: confirm what "SE" stands for
+    company: 'Current company', // TODO: add the company name
     period: 'October 2026 - Present',
     points: [
       'Handle support tickets and email, resolving issues end to end.',
       'Run day-to-day client communication, onboarding and retention.',
       'Manage escalations and turn client feedback into improvements.',
-    ],
-  },
-  {
-    role: 'WordPress Developer',
-    company: 'Previous company', // TODO: add your real employers (split into more roles if you like)
-    period: '2019 - 2026',
-    points: [
-      'Built custom themes and plugins, Elementor and Gutenberg sites, and WooCommerce stores.',
-      'Led speed optimisation work and Core Web Vitals improvements.',
-      'Handled bug fixing, maintenance and client change requests end to end.',
     ],
   },
 ];

@@ -197,10 +197,10 @@ function initScrollAnimations() {
   const line = $('.path__line');
   if (tl && line) {
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 900px)', () => {
+    mm.add('(min-width: 1100px)', () => {
       gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: true } });
     });
-    mm.add('(max-width: 899px)', () => {
+    mm.add('(max-width: 1099px)', () => {
       gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 70%', scrub: true } });
     });
   }
