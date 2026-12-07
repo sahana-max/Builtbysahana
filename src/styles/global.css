@@ -320,3 +320,10 @@ section[id] { scroll-margin-top: var(--s2); }
   .stats-band { padding-block: 40px 0; }
   .footer { padding-block: 40px; }
 }
+
+/* ---------- Motion layer ---------- */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--primary), var(--accent-ink)); pointer-events: none; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.wi { display: inline-block; will-change: transform; }
+[data-tilt] { transition-property: background-color, box-shadow, border-color, color !important; transform-style: preserve-3d; }
+[data-tilt]:hover { transform: none; }

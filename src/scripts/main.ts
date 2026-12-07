@@ -203,6 +203,91 @@ function initScrollAnimations() {
   }
 }
 
+/* ---------- Modern motion layer ---------- */
+function splitWords(h: HTMLElement): HTMLElement[] {
+  const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  nodes.forEach((n) => {
+    const frag = document.createDocumentFragment();
+    (n.textContent ?? '').split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.append(part); return; }
+      const outer = document.createElement('span');
+      outer.className = 'w';
+      const inner = document.createElement('span');
+      inner.className = 'wi';
+      inner.textContent = part;
+      outer.append(inner);
+      frag.append(outer);
+    });
+    n.replaceWith(frag);
+  });
+  return $$('.wi', h);
+}
+
+function initModernEffects() {
+  // Scroll progress bar
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.append(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  // Word-by-word heading reveals (replaces the plain fade on section titles)
+  $$('.section h2').forEach((h) => {
+    if (h.closest('.hero') || h.dataset.split) return;
+    h.dataset.split = '1';
+    h.removeAttribute('data-reveal');
+    const words = splitWords(h);
+    gsap.from(words, { yPercent: 115, rotate: 5, duration: 0.95, stagger: 0.06, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 86%', once: true } });
+  });
+
+  // Photo clip reveal with a settling zoom
+  $$('.services__photo').forEach((box) => {
+    box.removeAttribute('data-reveal');
+    const img = $('img', box);
+    gsap.fromTo(box, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: box, start: 'top 85%', once: true } });
+    if (img) gsap.fromTo(img, { scale: 1.35 }, { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: box, start: 'top 85%', once: true } });
+  });
+
+  // 3D tilt on cards (mouse only)
+  if (finePointer) {
+    $$('.service, .case').forEach((el) => {
+      el.setAttribute('data-tilt', '');
+      gsap.set(el, { transformPerspective: 900 });
+      const rx = gsap.quickTo(el, 'rotationX', { duration: 0.5, ease: 'power3' });
+      const ry = gsap.quickTo(el, 'rotationY', { duration: 0.5, ease: 'power3' });
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 8);
+        rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
+      });
+      el.addEventListener('mouseleave', () => { rx(0); ry(0); });
+    });
+  }
+}
+
+function initHeroMotion() {
+  const hero = $('.hero');
+  if (!hero) return;
+  gsap.matchMedia().add('(min-width: 1100px)', () => {
+    const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
+    gsap.to('.hero__media', { y: -70, scale: 1.06, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__card--a', { yPercent: -28, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__card--b', { yPercent: -16, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__card--c', { yPercent: -40, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__seal', { yPercent: -60, rotate: 90, ease: 'none', scrollTrigger: st });
+    const masks = $$('.hero__title .line-mask');
+    if (masks[0]) gsap.to(masks[0], { x: -110, ease: 'none', scrollTrigger: st });
+    if (masks[1]) gsap.to(masks[1], { x: 110, ease: 'none', scrollTrigger: st });
+  });
+  // Gentle idle float on the info cards
+  $$('.hero__card').forEach((c, i) => {
+    gsap.to(c, { y: i % 2 ? -9 : 9, duration: 2.6 + i * 0.5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+}
+
 function initMagneticAndCursor() {
   if (!finePointer) return;
   $$('[data-magnetic]').forEach((el) => {
@@ -237,10 +322,11 @@ initNav(ctx);
 if (!reduce) {
   initSmoothScroll();
   ctx.add(() => {
+    initModernEffects();
     initScrollAnimations();
     initMagneticAndCursor();
     initRoles();
-    intro().then(() => ScrollTrigger.refresh());
+    intro().then(() => { ctx.add(initHeroMotion); ScrollTrigger.refresh(); });
   });
 }
 
