@@ -51,7 +51,12 @@ export const hero = {
     { value: 85, suffix: '+', label: 'SEO audits delivered' },
     { value: 2500, suffix: '+', label: 'Tickets resolved' },
   ],
-  imageAlt: 'Profile placeholder for Sahana Kaushar, Customer Success Manager and SEO specialist',
+  imageAlt: 'Sahana Kaushar, Customer Success Manager and SEO specialist, smiling in a houndstooth blazer',
+  cards: {
+    about: 'WordPress developer since 2019, now helping clients grow through SEO, support and success.',
+    focus: 'Technical SEO, support and client retention, backed by real development know-how.',
+    invite: 'Have a question about SEO, support or your site? Feel free to get in touch.',
+  },
 };
 
 export const about = {

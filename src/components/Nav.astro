@@ -4,20 +4,23 @@ import Icon from './Icon.astro';
 ---
 <header class="nav" data-nav>
   <div class="nav__bar">
+    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>Sahana<span>CV</span></a>
+    <nav aria-label="Primary" class="nav__main">
+      <ul class="nav__links">
+        {nav.filter((l) => l.href !== '#testimonials').map((l) => (
+          <li><a href={l.href} data-nav-link>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-magnetic>Let's talk<Icon name="up" size={18} /></a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
       <span></span><span></span><span></span>
     </button>
-    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>Sahana<span>CV</span></a>
-    <ul class="nav__quick">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="nav__phone" href={`tel:${site.phoneHref}`}><Icon name="phone" size={18} />{site.phone}</a>
   </div>
-  <nav id="site-menu" class="nav__menu" aria-label="Primary" hidden data-menu>
+  <nav id="site-menu" class="nav__menu" aria-label="Mobile" hidden data-menu>
     <ul>
       {nav.map((l) => (
-        <li><a href={l.href} data-nav-link>{l.label}</a></li>
+        <li><a href={l.href}>{l.label}</a></li>
       ))}
     </ul>
   </nav>

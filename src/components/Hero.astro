@@ -1,21 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../assets/profile.svg';
-import { hero, site, yearsExperience } from '../data/site';
+import profile from '../assets/profile.png';
+import { hero, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__panel" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__inner">
-    <div class="hero__copy">
-      <p class="eyebrow" data-hero-fade><span class="wave" aria-hidden="true">&#128075;</span> {hero.eyebrow}</p>
-      <h1 id="hero-title" class="hero__title">
-        <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
-        <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
-        <span class="visually-hidden"> - {hero.lineTwo}</span>
-      </h1>
-      <p class="hero__sub" aria-hidden="true" data-hero-fade>{hero.lineTwo}</p>
-      <p class="hero__roles" data-hero-fade>
+    <p class="hero__hello" data-hero-fade aria-hidden="true">Hello, I am</p>
+    <h1 id="hero-title" class="hero__title">
+      <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
+      <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
+      <span class="visually-hidden"> - {hero.lineTwo}</span>
+    </h1>
+
+    <div class="hero__media" data-hero-media>
+      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 560px, 90vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+    </div>
+
+    <div class="hero__card hero__card--a" data-hero-fade>
+      <p class="hero__roles">
         <span class="hero__roles-label">I am a</span>
         <span class="role-switcher" data-roles>
           {hero.roles.map((r, i) => (
@@ -23,24 +27,33 @@ import Icon from './Icon.astro';
           ))}
         </span>
       </p>
-      <p class="hero__tagline" data-hero-fade>{site.tagline}</p>
-      <ul class="socials" data-hero-fade aria-label="Social links">
-        <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
-        <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
-        <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
-      </ul>
+      <p>{hero.cards.about}</p>
     </div>
-    <div class="hero__media" data-hero-media>
-      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 900]} sizes="(min-width: 900px) 640px, 90vw" loading="eager" fetchpriority="high" />
+    <div class="hero__card hero__card--b" data-hero-fade>
+      <p>{hero.cards.focus}</p>
     </div>
-    <div class="hero__seal" role="img" aria-label={`${yearsExperience}+ years of experience`}>
+    <div class="hero__card hero__card--c" data-hero-fade>
+      <p>{hero.cards.invite}</p>
+      <a class="hero__link" href="#contact">Say hello<Icon name="arrow" size={18} /></a>
+    </div>
+
+    <ul class="socials" data-hero-fade aria-label="Social links">
+      <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
+      <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
+      <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
+      <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a></li>
+    </ul>
+
+    <a class="hero__seal" href="#about" aria-label="Scroll down to About" data-hero-fade>
       <svg viewBox="0 0 160 160" class="hero__seal-ring" aria-hidden="true">
         <defs><path id="seal" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
-        <text><textPath href="#seal" startOffset="0" textLength="385" lengthAdjust="spacing">YEARS OF EXPERIENCE • YEARS OF EXPERIENCE •</textPath></text>
+        <text><textPath href="#seal" startOffset="0" textLength="385" lengthAdjust="spacing">SCROLL DOWN • SCROLL DOWN • SCROLL DOWN •</textPath></text>
       </svg>
-      <span class="hero__seal-num" aria-hidden="true">{yearsExperience}+</span>
-    </div>
+      <span class="hero__seal-btn"><Icon name="down" size={28} /></span>
+    </a>
   </div>
+</section>
+<div class="stats-band">
   <div class="container">
     <ul class="stats" aria-label="Career highlights" data-stagger>
       {hero.stats.map((s) => (
@@ -51,4 +64,5 @@ import Icon from './Icon.astro';
       ))}
     </ul>
   </div>
-</section>
+</div>
+
