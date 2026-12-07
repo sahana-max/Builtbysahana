@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../assets/placeholders/portrait-2.svg';
+import portrait from '../assets/about.png';
 import { skills, tools } from '../data/site';
 ---
 <section class="section" id="skills" aria-labelledby="skills-title">
@@ -11,7 +11,7 @@ import { skills, tools } from '../data/site';
     </div>
     <div class="orbit" data-reveal>
       <div class="orbit__center">
-        <Image src={portrait} alt="" widths={[240, 360]} sizes="240px" loading="lazy" />
+        <Image src={portrait} alt="" widths={[240, 360]} format="webp" sizes="240px" loading="lazy" />
       </div>
       <ul class="orbit__tools" aria-label="Tools I work in">
         {tools.map((t, i) => <li class="orbit__tool" style={`--i:${i};--n:${tools.length}`}>{t}</li>)}

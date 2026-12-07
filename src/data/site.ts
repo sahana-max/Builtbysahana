@@ -51,7 +51,7 @@ export const hero = {
     { value: 85, suffix: '+', label: 'Websites built & maintained' },
     { value: 2500, suffix: '+', label: 'Tickets resolved' },
   ],
-  imageAlt: 'Sahana Kaushar, web developer and Customer Success Manager, smiling in a houndstooth blazer',
+  imageAlt: 'Sahana Kaushar, web developer and Customer Success Manager, smiling while working on a laptop',
   cards: {
     about: 'Web and WordPress developer since 2019, now helping clients succeed through support and care.',
     focus: 'Client support, onboarding and retention, backed by hands-on web development.',
@@ -137,7 +137,7 @@ export const tools = [
   'CRM', // TODO: e.g. HubSpot, Zoho
 ];
 
-// TODO: confirm role titles and the current company name; bullets are placeholders - edit freely
+// TODO: confirm role titles; bullets are placeholders - edit freely
 export const experience = [
   {
     role: 'Web Developer',
@@ -150,7 +150,7 @@ export const experience = [
   },
   {
     role: 'Web Developer',
-    company: 'Current company', // TODO: add the company name
+    company: 'Seahawk Media Pvt Ltd',
     period: '2021 - 2024',
     points: [
       'Built custom themes and plugins, Elementor and Gutenberg sites, and WooCommerce stores.',
@@ -159,7 +159,7 @@ export const experience = [
   },
   {
     role: 'Senior Web Developer',
-    company: 'Current company', // TODO: add the company name
+    company: 'Seahawk Media Pvt Ltd',
     period: '2025 - 2026',
     points: [
       'Led speed optimisation work and Core Web Vitals improvements.',
@@ -168,7 +168,7 @@ export const experience = [
   },
   {
     role: 'SE Customer Success Manager', // TODO: confirm what "SE" stands for
-    company: 'Current company', // TODO: add the company name
+    company: 'Seahawk Media Pvt Ltd',
     period: 'October 2026 - Present',
     points: [
       'Handle support tickets and email, resolving issues end to end.',
