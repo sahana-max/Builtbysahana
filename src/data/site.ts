@@ -223,7 +223,7 @@ export const aboutBubbles = ['Web Development', 'Customer Success', 'WordPress',
 export const education = {
   degree: 'B.Tech in Computer Science and Engineering',
   school: 'Central Institute of Technology, Kokrajhar',
-  place: 'India',
+  place: 'Assam, India',
   // TODO: add your graduation year
 };
 
