@@ -1,5 +1,6 @@
 ---
-import { about, aboutBubbles } from '../data/site';
+import { about, aboutBubbles, education } from '../data/site';
+import Icon from './Icon.astro';
 ---
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="container about">
@@ -11,6 +12,14 @@ import { about, aboutBubbles } from '../data/site';
       <ul class="checklist">
         {about.highlights.map((h) => <li>{h}</li>)}
       </ul>
+      <div class="edu">
+        <span class="edu__icon"><Icon name="cap" size={28} /></span>
+        <div>
+          <p class="edu__label">Education</p>
+          <h3>{education.degree}</h3>
+          <p>{education.school}, {education.place}</p>
+        </div>
+      </div>
     </div>
     <ul class="bubbles" data-stagger>
       {aboutBubbles.map((b, i) => <li class={`bubble bubble--${i + 1}`}><span>{b}</span></li>)}

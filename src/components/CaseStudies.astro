@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { caseStudies } from '../data/site';
-const imgs = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/placeholders/case-*.svg', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m.default);
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.jpg', { eager: true });
+const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
 ---
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="marquee" aria-hidden="true" data-marquee>
@@ -12,13 +13,13 @@ const imgs = Object.entries(import.meta.glob<{ default: ImageMetadata }>('../ass
   <div class="container">
     <h2 id="work-title" class="center" data-reveal>Case studies</h2>
     <ul class="grid grid--2" data-stagger>
-      {caseStudies.map((c, i) => (
+      {caseStudies.map((c) => (
         <li>
-          <article class="case" tabindex="0">
-            <div class="case__media">
-              {imgs[i] && <Image src={imgs[i]} alt={`Placeholder illustration for case study: ${c.title}`} widths={[480, 800]} sizes="(min-width: 900px) 560px, 90vw" loading="lazy" />}
-              <span class="case__metric">{c.metric}</span>
-            </div>
+          <article class="case">
+            <a class="case__media" href={c.url} target="_blank" rel="noopener" aria-label={`Visit ${c.title} (opens in a new tab)`}>
+              {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800, 1100]} sizes="(min-width: 900px) 560px, 90vw" loading="lazy" />}
+              <span class="case__metric">{new URL(c.url).host}</span>
+            </a>
             <span class="chip">{c.tag}</span>
             <h3>{c.title}</h3>
             <p>{c.summary}</p>

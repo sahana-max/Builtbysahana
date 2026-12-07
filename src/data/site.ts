@@ -180,35 +180,40 @@ export const experience = [
   },
 ];
 
-// TODO: replace placeholder metrics with your real, verifiable results
+// Project screenshots live in src/assets/projects/<image>.jpg
+// TODO: add your own role/results to each project's `detail` line
 export const caseStudies = [
   {
-    tag: 'Support',
-    title: 'Cut ticket response time by 45%',
-    summary: 'Introduced macros, triage rules and a clear escalation path for the support queue.',
-    detail: 'Standardised replies and tagged recurring issues so the same problem was never solved twice.',
-    metric: '-45% response time',
+    image: 'kern',
+    tag: 'Savings platform',
+    title: 'Kern Value Card',
+    url: 'https://kernvaluecard.com/',
+    summary: 'A local discount and savings card for Kern County, California, with a searchable directory of 300+ participating merchants.',
+    detail: 'Member and merchant areas, merchant search by category and a fundraising programme.',
   },
   {
-    tag: 'Performance',
-    title: 'Core Web Vitals turnaround on a WooCommerce store',
-    summary: 'Moved key templates from "poor" to "good" for LCP and CLS.',
-    detail: 'Image pipeline, script deferral, caching and theme cleanup, with before/after field data.',
-    metric: 'LCP 4.8s to 2.1s',
+    image: 'beerline',
+    tag: 'Service business',
+    title: 'Beer Line Cleaning USA',
+    url: 'https://beerlinecleaningusa.com/',
+    summary: 'A services website for a draft beer line cleaning company serving restaurants, bars, breweries and stadiums.',
+    detail: 'Service pages, FAQs, a blog, quote requests and a booking portal.',
   },
   {
-    tag: 'Retention',
-    title: 'Onboarding revamp that improved 90-day retention',
-    summary: 'Built a structured onboarding path with check-ins and early-win reporting.',
-    detail: 'Clients saw their first wins within weeks, which changed renewal conversations.',
-    metric: '+22% retention',
+    image: 'coug',
+    tag: 'Membership & news',
+    title: 'CougConnect',
+    url: 'https://cougconnect.com/',
+    summary: 'A fan-powered news and membership site for BYU football, with free articles, subscriber access and perks.',
+    detail: 'News and free articles, a football explainer section, merch and subscriber perks.',
   },
   {
-    tag: 'Development',
-    title: 'Zero-downtime migration of a client WordPress site',
-    summary: 'Planned, tested and cut over a site to new hosting without interrupting the business.',
-    detail: 'Staging first, full backups, a DNS plan and a post-launch checklist shared with the client.',
-    metric: '0 min downtime',
+    image: 'swim',
+    tag: 'Lessons & booking',
+    title: 'The Swim Pro',
+    url: 'https://theswimpro.com/',
+    summary: 'A private swim lesson business in the South Bay, with lesson programmes, instructor profiles and online scheduling.',
+    detail: 'Lesson programmes, instructor profiles, a last-minute lesson club and a blog.',
   },
 ];
 
@@ -240,6 +245,13 @@ export const certifications = [
   { year: '2023', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
   { year: '2022', issuer: 'Issuer name', title: 'Certification name', note: 'Add credential details' },
 ];
+
+export const education = {
+  degree: 'B.Tech in Computer Science and Engineering',
+  school: 'Central Institute of Technology, Kokrajhar',
+  place: 'Assam, India',
+  // TODO: add your graduation year
+};
 
 export const contact = {
   heading: "Let's work together",

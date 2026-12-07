@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/red-hat-display';
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, education } from '../data/site';
 
 interface Props { title?: string; description?: string }
 const { title = site.title, description = site.description } = Astro.props;
@@ -20,6 +20,7 @@ const jsonLd = {
   telephone: site.phone,
   address: { '@type': 'PostalAddress', addressRegion: 'Assam', addressCountry: 'IN' },
   knowsAbout: ['Customer Success', 'Web Development', 'WordPress', 'WooCommerce', 'Technical Support', 'Client Onboarding'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school, address: { '@type': 'PostalAddress', addressLocality: 'Kokrajhar', addressRegion: 'Assam', addressCountry: 'IN' } },
   sameAs: [site.linkedin, site.github],
 };
 ---
