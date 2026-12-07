@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/red-hat-display';
+import '@fontsource-variable/syne';
+import '@fontsource-variable/dm-sans';
 import '../styles/global.css';
 import { site, education } from '../data/site';
 
@@ -19,7 +20,7 @@ const jsonLd = {
   email: `mailto:${site.email}`,
   telephone: site.phone,
   address: { '@type': 'PostalAddress', addressRegion: 'Assam', addressCountry: 'IN' },
-  knowsAbout: ['Customer Success', 'Web Development', 'WordPress', 'WooCommerce', 'Technical Support', 'Client Onboarding'],
+  knowsAbout: ['Customer Success', 'Web Development', 'WordPress', 'WooCommerce', 'Technical Support', 'Client Onboarding', 'On-page SEO implementation', 'Schema markup', 'Rank Math SEO'],
   alumniOf: { '@type': 'CollegeOrUniversity', name: education.school, address: { '@type': 'PostalAddress', addressLocality: 'Kokrajhar', addressRegion: 'Assam', addressCountry: 'IN' } },
   sameAs: [site.linkedin, site.github],
 };

@@ -61,9 +61,9 @@ export const hero = {
 export const about = {
   heading: 'From building websites to caring for the people behind them',
   paragraphs: [
-    'I started my journey in 2019 as a WordPress developer, building and customising WordPress sites, designing page and site templates, wrangling Elementor, Gutenberg and WooCommerce, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
+    'I started my journey in 2019 as a WordPress developer, building and customising WordPress sites, designing page and site templates, wrangling Elementor, Gutenberg and WooCommerce, implementing on-page changes and schema on client sites, fixing the bugs nobody else wanted and squeezing every last point out of page speed.',
     'Along the way I realised the part I loved most was the conversation: understanding what a client really needed, explaining the technical reality in plain language and seeing their site (and business) improve. That pulled me towards customer success.',
-    'Since October 2026 I have been a Customer Success Manager, handling support tickets and email, day-to-day client communication, onboarding, retention and escalations. Because I have built the sites I now support, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
+    'Since October 2026 I have been a Customer Success Manager, handling support tickets and email, clients who use Rank Math SEO, day-to-day client communication, onboarding, retention and escalations. Because I have built the sites I now support, I can diagnose issues faster, speak both developer and client, and fix root causes instead of papering over symptoms.',
   ],
   highlights: [
     'Developer depth, so I understand the problem behind the ticket',
@@ -82,6 +82,16 @@ export const services = [
     icon: 'search',
     title: 'Maintenance & performance',
     text: 'Bug fixing, updates, security and speed optimisation that keep sites fast, stable and calm.',
+  },
+  {
+    icon: 'search',
+    title: 'On-page & schema implementation',
+    text: 'Implementing on-page changes (titles, headings, internal links, content structure) and adding structured data (schema) to client sites.',
+  },
+  {
+    icon: 'users',
+    title: 'Rank Math SEO client handling',
+    text: 'Setting up Rank Math on WordPress sites and handling clients who use it: configuring it, answering their questions and fixing what it flags.',
   },
   {
     icon: 'inbox',
@@ -104,6 +114,8 @@ export const skills = [
       { name: 'Template design', level: 90 },
       { name: 'WooCommerce', level: 86 },
       { name: 'Speed optimisation', level: 88 },
+      { name: 'On-page implementation', level: 88 },
+      { name: 'Schema implementation', level: 86 },
     ],
   },
   {
@@ -111,6 +123,7 @@ export const skills = [
     items: [
       { name: 'Client communication', level: 94 },
       { name: 'Onboarding & retention', level: 88 },
+      { name: 'Rank Math SEO client handling', level: 88 },
       { name: 'Ticket & escalation handling', level: 90 },
     ],
   },
@@ -129,6 +142,7 @@ export const tools = [
   'Elementor',
   'Gutenberg',
   'WooCommerce',
+  'Rank Math',
   'JavaScript', // TODO: confirm/add your real stack
 
   'HTML & CSS',
@@ -164,6 +178,7 @@ export const experience = [
     period: '2025 - 2026',
     points: [
       'Led speed optimisation work and Core Web Vitals improvements.',
+      'Implemented on-page changes and schema (structured data) on client sites.',
       'Owned complex builds and technical decisions on client projects.',
     ],
   },
