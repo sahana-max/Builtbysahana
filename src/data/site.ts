@@ -172,7 +172,7 @@ export const experience = [
     ],
   },
   {
-    role: 'SE Customer Success Manager', // TODO: confirm what "SE" stands for
+    role: 'Customer Success Manager',
     company: 'Seahawk Media Pvt Ltd',
     period: 'October 2026 - Present',
     points: [
