@@ -29,18 +29,6 @@ function initMenu() {
   addEventListener('scroll', solid, { passive: true });
 }
 
-function initSlider() {
-  const slider = $('[data-slider]');
-  if (!slider) return;
-  $$('[data-slide]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const dir = Number(btn.dataset.slide);
-      const card = slider.querySelector<HTMLElement>('li');
-      const step = (card?.offsetWidth ?? 400) + 24;
-      slider.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' });
-    }),
-  );
-}
 
 function initForm() {
   const form = $<HTMLFormElement>('[data-contact-form]');
@@ -237,7 +225,6 @@ function initMagneticAndCursor() {
 
 /* ---------- Boot ---------- */
 initMenu();
-initSlider();
 initForm();
 
 const ctx = gsap.context(() => {});

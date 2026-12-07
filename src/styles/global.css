@@ -256,17 +256,6 @@ section[id] { scroll-margin-top: var(--s2); }
 }
 
 
-/* ---------- Testimonials ---------- */
-.slider { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; padding-block: var(--s1) var(--s3); scrollbar-width: thin; }
-.quote { flex: 0 0 min(100%, 460px); scroll-snap-align: start; display: grid; gap: var(--s3); align-content: space-between; background: #fff; border-radius: var(--radius-lg); padding: var(--s4); box-shadow: var(--shadow); }
-.stars { color: #e5a800; letter-spacing: 4px; font-size: 1.1rem; }
-.quote blockquote { margin: 0; font-size: 1.125rem; color: var(--ink); }
-.quote__person { display: flex; align-items: center; gap: var(--s2); }
-.quote__avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-.quote__by { display: grid; line-height: 1.4; }
-.quote__by strong { color: var(--ink); }
-.quote__by span { font-size: .9rem; }
-.slider-controls { display: flex; gap: var(--s1); }
 
 /* ---------- Contact / footer ---------- */
 .section--dark { padding-block: var(--s16); }

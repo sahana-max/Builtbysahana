@@ -11,8 +11,8 @@ npm run preview
 ```
 
 ## Edit content
-Everything (copy, stats, skills, experience, case studies, testimonials, contact links) is in **`src/data/site.ts`**.
-Items marked `TODO` are placeholders (stats, case-study metrics, employers, testimonials) - replace them with real, verifiable facts.
+Everything (copy, stats, skills, experience, case studies, contact links) is in **`src/data/site.ts`**.
+Items marked `TODO` are placeholders (stats, case-study metrics, employers) - replace them with real, verifiable facts.
 
 - Hero photo: use a PNG/WebP with a transparent background (a cut-out of you). Replace `src/assets/profile.svg` and update the import in `src/components/Hero.astro`.
 - Career dates: `startYear` and `csmSince` at the top of `src/data/site.ts` drive the years-of-experience number.

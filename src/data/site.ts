@@ -35,7 +35,6 @@ export const nav = [
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
-  { label: 'Kind words', href: '#testimonials' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -214,25 +213,6 @@ export const caseStudies = [
     url: 'https://theswimpro.com/',
     summary: 'A private swim lesson business in the South Bay, with lesson programmes, instructor profiles and online scheduling.',
     detail: 'Lesson programmes, instructor profiles, a last-minute lesson club and a blog.',
-  },
-];
-
-// TODO: replace with real testimonials (placeholder copy)
-export const testimonials = [
-  {
-    quote: 'Sahana explains technical problems in a way our whole team understands, and fixes land fast.',
-    name: 'Client name',
-    role: 'Marketing Lead, Company',
-  },
-  {
-    quote: 'Every ticket got a fast, thoughtful reply. It felt like having an in-house expert on call.',
-    name: 'Client name',
-    role: 'Founder, Company',
-  },
-  {
-    quote: 'Rare mix of developer and communicator. She spots the root cause and tells you what it means for the business.',
-    name: 'Colleague name',
-    role: 'Engineering Manager, Company',
   },
 ];
 

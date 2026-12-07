@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
     <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}><span aria-hidden="true">S</span>Sahana</a>
     <nav aria-label="Primary" class="nav__main">
       <ul class="nav__links">
-        {nav.filter((l) => l.href !== '#testimonials').map((l) => (
+        {nav.map((l) => (
           <li><a href={l.href} data-nav-link>{l.label}</a></li>
         ))}
       </ul>
