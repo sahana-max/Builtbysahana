@@ -12,7 +12,7 @@ import { experience } from '../data/site';
           <article class="path__card">
             <p class="path__period">{e.period}</p>
             <h3>{e.role}</h3>
-            <p class="path__company">{e.company}</p>
+            <p class="path__company">{e.company} <span class="path__loc">{e.location}</span></p>
             <ul class="bullets">
               {e.points.map((p) => <li>{p}</li>)}
             </ul>

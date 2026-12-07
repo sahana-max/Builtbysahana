@@ -143,6 +143,7 @@ export const experience = [
   {
     role: 'Web Developer',
     company: 'Livasys Private Limited',
+    location: 'Hyderabad',
     period: '2019 - 2020',
     points: [
       'Started my career building and customising WordPress sites and themes.',
@@ -152,6 +153,7 @@ export const experience = [
   {
     role: 'Web Developer',
     company: 'Seahawk Media Pvt Ltd',
+    location: 'Remote',
     period: '2021 - 2024',
     points: [
       'Built WordPress sites with custom themes, Elementor and Gutenberg, and WooCommerce stores.',
@@ -162,6 +164,7 @@ export const experience = [
   {
     role: 'Senior Web Developer',
     company: 'Seahawk Media Pvt Ltd',
+    location: 'Remote',
     period: '2025 - 2026',
     points: [
       'Converted Figma designs into WordPress sites and implemented on-page changes and schema (structured data) on client sites.',
@@ -171,6 +174,7 @@ export const experience = [
   {
     role: 'Customer Success Manager',
     company: 'Seahawk Media Pvt Ltd',
+    location: 'Remote',
     period: 'October 2026 - Present',
     points: [
       'Handle support tickets and email, resolving issues end to end.',

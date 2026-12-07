@@ -358,3 +358,4 @@ html.menu-open { overflow: hidden; }
 .nav.is-open .nav__burger { background: rgba(255, 255, 255, .14); }
 .nav.is-open .nav__burger span { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .mmenu, .mmenu.is-open { transition: none; } .mmenu li, .mmenu__foot { transition: none; transform: none; } }
+.path__loc { display: block; margin-top: 2px; font-size: .875rem; font-weight: 700; letter-spacing: .02em; color: var(--accent-ink); }
