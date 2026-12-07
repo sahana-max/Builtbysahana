@@ -278,9 +278,24 @@ section[id] { scroll-margin-top: var(--s2); }
 
 /* ---------- Preloader / cursor ---------- */
 .preloader { display: none; }
-.js:not(.reduce-motion) .preloader { position: fixed; inset: 0; z-index: 300; background: var(--primary); display: grid; place-content: center; text-align: center; gap: var(--s1); }
-.preloader__name { font-size: 1.25rem; color: var(--ink); font-weight: 600; }
-.preloader__count { font-size: 4.5rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.js:not(.reduce-motion) .preloader { position: fixed; inset: 0; z-index: 300; background: var(--ink); color: #fff; display: grid; grid-template-rows: 1fr auto; padding: var(--s4) var(--s4) var(--s6); overflow: hidden; }
+.preloader::before { content: ''; position: absolute; width: 60vmax; height: 60vmax; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(190, 235, 228, .22), transparent); animation: pre-glow 2.4s ease-in-out infinite alternate; }
+.preloader__center { position: relative; display: grid; place-content: center; justify-items: center; gap: var(--s3); text-align: center; }
+.preloader__mark { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--primary); color: var(--ink); font-size: 2.25rem; font-weight: 900; animation: pre-pop .7s cubic-bezier(.2, .9, .3, 1.4) both, pre-float 2.2s 0.7s ease-in-out infinite alternate; }
+.preloader__name { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; font-size: clamp(2.25rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+.preloader__mask { display: block; overflow: hidden; padding-block: .06em; }
+.preloader__mask > span { display: block; animation: pre-rise .9s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.preloader__mask:nth-child(2) > span { animation-delay: .32s; }
+.preloader__role { color: rgba(255, 255, 255, .6); font-size: clamp(.9rem, 2.2vw, 1.0625rem); font-weight: 500; letter-spacing: .04em; animation: pre-fade .8s .7s both; }
+.preloader__foot { position: relative; display: grid; gap: var(--s2); width: min(100%, 520px); margin-inline: auto; }
+.preloader__count { justify-self: end; font-size: 1rem; font-weight: 700; letter-spacing: .08em; color: var(--primary); font-variant-numeric: tabular-nums; }
+.preloader__bar { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.preloader__bar i { display: block; height: 100%; background: var(--primary); transform-origin: left; transform: scaleX(0); }
+@keyframes pre-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes pre-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pre-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pre-float { to { translate: 0 -6px; } }
+@keyframes pre-glow { to { scale: 1.2; opacity: .7; } }
 .cursor { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .js:not(.reduce-motion) .cursor { display: block; position: fixed; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: 400; opacity: 0; }

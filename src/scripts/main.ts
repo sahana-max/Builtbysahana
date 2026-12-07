@@ -124,6 +124,7 @@ function intro(): Promise<void> {
   return new Promise((resolve) => {
     const pre = $('.preloader');
     const counter = $('[data-preloader-count]');
+    const bar = $('[data-preloader-bar]');
     const heroLines = $$('[data-hero-line]');
     const fades = $$('[data-hero-fade]');
     const media = $('[data-hero-media]');
@@ -136,10 +137,13 @@ function intro(): Promise<void> {
     if (!pre || !counter) return play();
     const n = { v: 0 };
     gsap.to(n, {
-      v: 100, duration: 0.9, ease: 'power1.inOut',
-      onUpdate: () => { counter.textContent = String(Math.round(n.v)); },
+      v: 100, duration: 1.6, ease: 'power2.inOut',
+      onUpdate: () => {
+        counter.textContent = String(Math.round(n.v));
+        if (bar) bar.style.transform = `scaleX(${n.v / 100})`;
+      },
       onComplete: () => {
-        gsap.to(pre, { yPercent: -100, duration: 0.5, ease: 'power3.inOut', onComplete: () => { pre.remove(); } });
+        gsap.to(pre, { yPercent: -100, borderBottomLeftRadius: '50% 16vh', borderBottomRightRadius: '50% 16vh', duration: 0.9, delay: 0.15, ease: 'power4.inOut', onComplete: () => { pre.remove(); } });
         play();
       },
     });

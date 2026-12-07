@@ -2,6 +2,16 @@
 import { site } from '../data/site';
 ---
 <div class="preloader" aria-hidden="true">
-  <span class="preloader__name">{site.name}</span>
-  <span class="preloader__count" data-preloader-count>0</span>
+  <div class="preloader__center">
+    <span class="preloader__mark">S</span>
+    <span class="preloader__name">
+      <span class="preloader__mask"><span>Sahana</span></span>
+      <span class="preloader__mask"><span>Kaushar</span></span>
+    </span>
+    <span class="preloader__role">Web Developer &amp; Customer Success Manager</span>
+  </div>
+  <div class="preloader__foot">
+    <span class="preloader__count"><span data-preloader-count>0</span>%</span>
+    <span class="preloader__bar"><i data-preloader-bar></i></span>
+  </div>
 </div>
