@@ -134,10 +134,8 @@ section[id] { scroll-margin-top: var(--s2); }
   .hero { --hw: min(36vw, 580px, 78svh); }
   .hero__title { font-size: 80px; margin-top: var(--s1); white-space: nowrap; position: relative; left: calc(var(--hw) * .085 + .29em); }
   .line-mask { display: inline-block; vertical-align: top; }
-  .line-mask + .line-mask { margin-left: min(3.2em, 100vw - 9.1em - 220px); }
-  .hero__hello { display: flex; justify-content: center; gap: calc(min(256px, 100vw - 948px) + 14px); position: relative; left: calc(var(--hw) * .085 + 23.2px); }
-  .hero__hello span { flex: none; width: 342px; text-align: right; }
-  .hero__hello span + span { width: 393px; text-align: left; }
+  .line-mask + .line-mask { margin-left: min(2.2em, 100vw - 9.1em - 220px); }
+  .hero__hello { width: calc(735px + min(176px, 100vw - 948px) + 14px); margin-inline: auto; position: relative; left: calc(var(--hw) * .085 + 23.2px); text-align: left; font-size: 54px; }
   .hero__media { position: absolute; left: 50%; bottom: 0; width: var(--hw); margin: 0 0 0 calc(var(--hw) * -0.51); }
   .hero__card { position: absolute; width: 330px; max-width: 26vw; min-width: 250px; }
   .hero__card--a { left: 2%; bottom: 40%; width: 300px; }
