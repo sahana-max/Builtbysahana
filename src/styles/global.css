@@ -132,9 +132,9 @@ section[id] { scroll-margin-top: var(--s2); }
   .hero__inner { display: block; flex: 1; min-height: 720px; padding-bottom: 0; text-align: center; }
   .hero__hello { margin-top: clamp(24px, 6svh, 72px); text-align: center; }
   .hero { --hw: min(36vw, 580px, 78svh); }
-  .hero__title { font-size: clamp(3.5rem, 7.2vw, 8.5rem); margin-top: var(--s1); white-space: nowrap; position: relative; left: calc(var(--hw) * .085 + .29em); }
+  .hero__title { font-size: 80px; margin-top: var(--s1); white-space: nowrap; position: relative; left: calc(var(--hw) * .085 + .29em); }
   .line-mask { display: inline-block; vertical-align: top; }
-  .line-mask + .line-mask { margin-left: 1.8em; }
+  .line-mask + .line-mask { margin-left: min(3.2em, 100vw - 9.1em - 220px); }
   .hero__media { position: absolute; left: 50%; bottom: 0; width: var(--hw); margin: 0 0 0 calc(var(--hw) * -0.51); }
   .hero__card { position: absolute; width: 330px; max-width: 26vw; min-width: 250px; }
   .hero__card--a { left: 2%; bottom: 40%; width: 300px; }
