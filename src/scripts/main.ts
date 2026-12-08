@@ -280,7 +280,7 @@ function initHeroMotion() {
   if (!hero) return;
   gsap.matchMedia().add('(min-width: 1100px)', () => {
     const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
-    gsap.to('.hero__media', { y: -20, scale: 1.03, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__media', { y: -70, scale: 1.06, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__card--a', { yPercent: -28, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__card--b', { yPercent: -16, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__card--c', { yPercent: -40, ease: 'none', scrollTrigger: st });
