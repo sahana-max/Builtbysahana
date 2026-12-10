@@ -1,14 +1,19 @@
 ---
 import { site, nav } from '../data/site';
+import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="container footer__inner">
-    <p>&copy; {year} {site.name}. Based in {site.location}.</p>
-    <ul class="footer__links">
-      {nav.slice(0, 4).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
-    </ul>
+  <div class="container">
+    <p class="footer__word" aria-hidden="true" data-footer-word><span>Sahana</span> <span>Kaushar</span></p>
+    <div class="footer__inner">
+      <p>&copy; {year} {site.name}. Based in {site.location}.</p>
+      <ul class="footer__links">
+        {nav.slice(0, 4).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
+      </ul>
+      <a class="footer__top" href="#top" aria-label="Back to top"><Icon name="up" size={20} /></a>
+    </div>
   </div>
 </footer>

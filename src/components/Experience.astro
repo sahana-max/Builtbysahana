@@ -1,18 +1,24 @@
 ---
 import { experience } from '../data/site';
+import SectionTag from './SectionTag.astro';
+const last = experience.length - 1;
 ---
-<section class="section section--mint" id="experience" aria-labelledby="exp-title">
+<section class="section journey" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <h2 id="exp-title" class="center" data-reveal>The path I've taken</h2>
-    <ol class="path" data-timeline style={`--cols:${experience.length}`}>
-      <li class="path__line" aria-hidden="true"></li>
+    <div class="journey__head">
+      <SectionTag num="05" label="Experience" />
+      <h2 id="exp-title">The path I've taken</h2>
+      <p class="scribble journey__note" aria-hidden="true">every release, a little better</p>
+    </div>
+    <ol class="road" data-road>
+      <li class="road__rail" aria-hidden="true"><span class="road__fill" data-road-fill></span><span class="road__dot" data-road-dot></span></li>
       {experience.map((e, i) => (
-        <li class={`path__item path__item--${i % 2 ? 'down' : 'up'}`} style={`--col:${i + 1}`} data-reveal>
-          <span class="path__dot" aria-hidden="true"></span>
-          <article class="path__card">
-            <p class="path__period">{e.period}</p>
+        <li class={`stop stop--${i % 2 ? 'right' : 'left'}${i === last ? ' stop--now' : ''}`} data-stop>
+          <span class="stop__node" aria-hidden="true"><span>v{i + 1}</span></span>
+          <article class="stop__card">
+            <p class="stop__meta"><span class="stop__period">{e.period}</span>{i === last && <span class="stop__now">Now</span>}</p>
             <h3>{e.role}</h3>
-            <p class="path__company">{e.company} <span class="path__loc">{e.location}</span></p>
+            <p class="stop__company">{e.company} <span class="path__loc">{e.location}</span></p>
             <ul class="bullets">
               {e.points.map((p) => <li>{p}</li>)}
             </ul>

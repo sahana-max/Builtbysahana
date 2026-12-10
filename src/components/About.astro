@@ -1,28 +1,48 @@
 ---
-import { about, aboutBubbles, education } from '../data/site';
+import { Image } from 'astro:assets';
+import portrait from '../assets/about.png';
+import { about, aboutBubbles, education, hero, site, startYear, csmSince } from '../data/site';
 import Icon from './Icon.astro';
+import SectionTag from './SectionTag.astro';
 ---
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="container about">
-    <div class="about__text" data-reveal>
-      <p class="kicker">About me</p>
-      <h2 id="about-title">{about.heading}</h2>
-      <p class="about__lead">{about.paragraphs[0]}</p>
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__intro">
+      <SectionTag num="02" label="About me" />
+      <h2 id="about-title" class="about__title">{about.heading}</h2>
+      <p class="about__lead" data-reveal>{about.paragraphs[0]}</p>
       {about.paragraphs.slice(1).map((p) => <p class="about__p">{p}</p>)}
-      <ul class="checklist">
-        {about.highlights.map((h) => <li>{h}</li>)}
+      <ul class="about__bubbles" aria-label="Focus areas">
+        {aboutBubbles.map((b, i) => <li class={`sticker sticker--${['blue', 'sun', 'mint', 'lilac'][i % 4]}`} data-float><span>{b}</span></li>)}
       </ul>
-      <div class="edu">
-        <span class="edu__icon"><Icon name="cap" size={28} /></span>
-        <div>
-          <p class="edu__label">Education</p>
-          <h3>{education.degree}</h3>
-          <p>{education.school}, {education.place}</p>
-        </div>
-      </div>
     </div>
-    <ul class="bubbles" data-stagger>
-      {aboutBubbles.map((b, i) => <li class={`bubble bubble--${i + 1}`}><span>{b}</span></li>)}
-    </ul>
+
+    <div class="file" data-file>
+      <figure class="polaroid" data-polaroid>
+        <span class="tape" aria-hidden="true"></span>
+        <Image src={portrait} alt="Sahana Kaushar in a houndstooth blazer" widths={[320, 480, 680]} format="webp" sizes="(min-width: 900px) 260px, 50vw" loading="lazy" />
+        <figcaption class="scribble">that's me, hi!</figcaption>
+      </figure>
+      <article class="file__sheet">
+        <header class="file__head">
+          <span class="file__id">Profile · WordPress since {startYear}</span>
+          <span class="status"><i aria-hidden="true"></i>CSM since {csmSince}</span>
+        </header>
+        <dl class="file__rows" data-stagger>
+          <div><dt>Name</dt><dd>{site.name}</dd></div>
+          <div><dt>Role</dt><dd>{hero.lineTwo}</dd></div>
+          <div><dt>Based in</dt><dd>{site.location} · {site.timezone}</dd></div>
+          <div>
+            <dt>Strengths</dt>
+            <dd><ul class="checklist">{about.highlights.map((h) => <li><Icon name="check" size={18} />{h}</li>)}</ul></dd>
+          </div>
+          <div class="file__edu">
+            <dt>Education</dt>
+            <dd><strong>{education.degree}</strong><br />{education.school}, {education.place}</dd>
+          </div>
+        </dl>
+        <span class="stamp" aria-hidden="true" data-stamp>Verified</span>
+      </article>
+    </div>
   </div>
 </section>

@@ -8,12 +8,13 @@ import Services from '../components/Services.astro';
 import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
 import CaseStudies from '../components/CaseStudies.astro';
+import Achievements from '../components/Achievements.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 ---
 <Layout>
   <Preloader />
-  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
   <Nav />
   <main id="main">
     <Hero />
@@ -22,6 +23,7 @@ import Footer from '../components/Footer.astro';
     <Skills />
     <Experience />
     <CaseStudies />
+    <Achievements />
     <Contact />
   </main>
   <Footer />

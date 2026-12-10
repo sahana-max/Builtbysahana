@@ -1,30 +1,35 @@
 ---
-import { Image } from 'astro:assets';
-import portrait from '../assets/about.png';
 import { skills, tools } from '../data/site';
+import SectionTag from './SectionTag.astro';
+const tones = ['blue', 'sun', 'mint', 'lilac', 'peach', 'sky', 'ink'];
 ---
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section skills" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="center" data-reveal>
-      <p class="kicker">Toolkit</p>
-      <h2 id="skills-title">Here's how I can help you</h2>
-    </div>
-    <div class="orbit" data-reveal>
-      <div class="orbit__center">
-        <Image src={portrait} alt="" widths={[240, 360]} format="webp" sizes="240px" loading="lazy" />
+    <div class="skills__head">
+      <div>
+        <SectionTag num="04" label="Toolkit" />
+        <h2 id="skills-title">Here's how I can help you</h2>
       </div>
-      <ul class="orbit__tools" aria-label="Tools I work in">
-        {tools.map((t, i) => <li class="orbit__tool" style={`--i:${i};--n:${tools.length}`}>{t}</li>)}
+    </div>
+
+    <div class="board" data-board>
+      <p class="board__label"><span aria-hidden="true">⌘</span> Tools I work in</p>
+      <p class="scribble board__note" aria-hidden="true">go on, tidy my desk</p>
+      <ul class="board__tools" aria-label="Tools I work in">
+        {tools.map((t, i) => (
+          <li class={`sticker sticker--${tones[i % tones.length]} tool`} style={`--i:${i}`} data-drag>{t}</li>
+        ))}
       </ul>
     </div>
-    <div class="grid grid--3" data-stagger>
-      {skills.map((g) => (
-        <div class="card">
-          <h3>{g.group}</h3>
-          <ul class="bars">
+
+    <div class="meters" data-stagger>
+      {skills.map((g, gi) => (
+        <div class={`meter meter--${['blue', 'sun', 'mint'][gi % 3]}`}>
+          <h3><span class="meter__n">{String(gi + 1).padStart(2, '0')}</span>{g.group}</h3>
+          <ul class="meter__list">
             {g.items.map((i) => (
               <li>
-                <div class="bar__head"><span>{i.name}</span><span>{i.level}%</span></div>
+                <div class="meter__head"><span>{i.name}</span><span class="meter__pct"><span data-count={i.level}>{i.level}</span>%</span></div>
                 <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}>
                   <span class="bar__fill" style={`width:${i.level}%`}></span>
                 </div>

@@ -1,32 +1,44 @@
 ---
 import { Image } from 'astro:assets';
 import { caseStudies } from '../data/site';
+import Icon from './Icon.astro';
+import SectionTag from './SectionTag.astro';
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.jpg', { eager: true });
 const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
+const tones = ['blue', 'sun', 'mint', 'lilac'];
 ---
-<section class="section work" id="work" aria-labelledby="work-title">
-  <div class="marquee" aria-hidden="true" data-marquee>
-    <div class="marquee__track">
-      {Array.from({ length: 8 }).map(() => <span>Work</span>)}
+<section class="section work" id="work" aria-labelledby="work-title" data-work>
+  <div class="work__pin" data-work-pin>
+    <div class="container work__head">
+      <div>
+        <SectionTag num="06" label="Work" />
+        <h2 id="work-title">Case studies</h2>
+      </div>
+      <div class="work__progress" aria-hidden="true"><span data-work-bar></span></div>
     </div>
-  </div>
-  <div class="container">
-    <h2 id="work-title" class="center" data-reveal>Case studies</h2>
-    <ul class="grid grid--2" data-stagger>
-      {caseStudies.map((c) => (
-        <li>
-          <article class="case">
-            <a class="case__media" href={c.url} target="_blank" rel="noopener" aria-label={`Visit ${c.title} (opens in a new tab)`}>
-              {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800, 1100]} sizes="(min-width: 900px) 560px, 90vw" loading="lazy" />}
-              <span class="case__metric">{new URL(c.url).host}</span>
-            </a>
-            <span class="chip">{c.tag}</span>
-            <h3>{c.title}</h3>
-            <p>{c.summary}</p>
-            <p class="case__more">{c.detail}</p>
-          </article>
-        </li>
-      ))}
-    </ul>
+    <div class="work__viewport" data-work-viewport>
+      <ul class="work__track" data-work-track>
+        {caseStudies.map((c, i) => (
+          <li class={`proj proj--${tones[i % 4]}`} style={`--r:${i % 2 ? 1.4 : -1.2}deg`}>
+            <article class="proj__card">
+              <a class="proj__window" href={c.url} target="_blank" rel="noopener" aria-label={`Visit ${c.title} (opens in a new tab)`} data-cursor="Visit">
+                <span class="proj__bar" aria-hidden="true"><i></i><i></i><i></i><span class="proj__url">{new URL(c.url).host}</span></span>
+                <span class="proj__shot">
+                  {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800, 1100]} sizes="(min-width: 900px) 560px, 86vw" loading="lazy" />}
+                </span>
+              </a>
+              <div class="proj__body">
+                <p class="proj__meta"><span class="proj__n">{String(i + 1).padStart(2, '0')}</span><span class="chip">{c.tag}</span></p>
+                <h3>{c.title}</h3>
+                <p>{c.summary}</p>
+                <p class="proj__more">{c.detail}</p>
+                <a class="proj__link" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={16} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
+              </div>
+            </article>
+          </li>
+        ))}
+        <li class="proj proj--end"><a class="proj__next" href="#contact" data-cursor="Talk"><span class="scribble">yours next?</span><strong>Let's talk</strong><Icon name="up" size={28} /></a></li>
+      </ul>
+    </div>
   </div>
 </section>

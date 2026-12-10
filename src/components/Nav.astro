@@ -4,14 +4,19 @@ import Icon from './Icon.astro';
 ---
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}><span aria-hidden="true">S</span>Sahana</a>
+    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}><span class="nav__mark" aria-hidden="true">S</span><span class="nav__word">Sahana</span></a>
     <nav aria-label="Primary" class="nav__main">
-      <ul class="nav__links">
-        {nav.map((l) => (
-          <li><a href={l.href} data-nav-link>{l.label}</a></li>
+      <ul class="nav__links" data-nav-links>
+        {nav.map((l, i) => (
+          <li><a href={l.href} data-nav-link><span class="nav__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
         ))}
       </ul>
+      <span class="nav__pill" aria-hidden="true" data-nav-pill></span>
     </nav>
+    <div class="nav__progress" aria-hidden="true">
+      <svg viewBox="0 0 36 36" class="ring"><circle cx="18" cy="18" r="15" class="ring__bg" /><circle cx="18" cy="18" r="15" class="ring__fg" data-progress-ring /></svg>
+      <span><b data-progress-count>0</b>/{nav.length} <span class="nav__progress-txt">resolved</span></span>
+    </div>
     <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-magnetic>Let's talk<Icon name="up" size={18} /></a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
       <span></span><span></span><span></span>

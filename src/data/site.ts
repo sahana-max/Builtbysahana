@@ -221,6 +221,18 @@ export const caseStudies = [
   },
 ];
 
+// Floating stickers around the hero photo (drag them around)
+export const heroStickers = [
+  { label: 'WordPress', tone: 'blue' },
+  { label: 'Customer Success', tone: 'sun' },
+  { label: 'Elementor', tone: 'mint' },
+  { label: 'Web Development', tone: 'ink' },
+  { label: 'Rank Math SEO', tone: 'lilac' },
+  { label: 'Figma to WordPress', tone: 'peach' },
+  { label: 'WooCommerce', tone: 'sky' },
+  { label: 'Claude Code', tone: 'sun' },
+];
+
 // Floating bubbles beside the About text
 export const aboutBubbles = ['Web Development', 'Customer Success', 'WordPress', 'Client Support'];
 

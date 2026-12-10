@@ -1,25 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
-import { hero, site } from '../data/site';
+import { hero, site, heroStickers } from '../data/site';
 import Icon from './Icon.astro';
+import SectionTag from './SectionTag.astro';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="hero__inner">
-    <p class="hero__hello" data-hero-fade aria-hidden="true"><span>Hello,</span> <span>I am</span></p>
-    <h1 id="hero-title" class="hero__title">
-      <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
-      <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
-      <span class="visually-hidden"> - {hero.lineTwo}</span>
-    </h1>
-
-    <div class="hero__media" data-hero-media>
-      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 560px, 90vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
-    </div>
-
-    <div class="hero__card hero__card--a" data-hero-fade>
-      <p class="hero__roles">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="blob blob--a"></span><span class="blob blob--b"></span><span class="blob blob--c"></span>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <div data-hero-fade><SectionTag num="01" label={`Say hello · ${site.location} · ${site.timezone}`} /></div>
+      <p class="hero__hello" data-hero-fade aria-hidden="true">Hello, I am</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
+        <span class="line-mask"><span class="line line--blue" data-hero-line>Kaushar</span></span>
+        <span class="visually-hidden"> - {hero.lineTwo}</span>
+      </h1>
+      <p class="hero__roles" data-hero-fade>
         <span class="hero__roles-label">I am a</span>
         <span class="role-switcher" data-roles>
           {hero.roles.map((r, i) => (
@@ -27,42 +26,48 @@ import Icon from './Icon.astro';
           ))}
         </span>
       </p>
-      <p>{hero.cards.about}</p>
-    </div>
-    <div class="hero__card hero__card--b" data-hero-fade>
-      <p>{hero.cards.focus}</p>
-    </div>
-    <div class="hero__card hero__card--c" data-hero-fade>
-      <p>{hero.cards.invite}</p>
-      <a class="hero__link" href="#contact">Say hello<Icon name="arrow" size={18} /></a>
+      <p class="hero__lead" data-hero-fade>{hero.cards.about}</p>
+      <p class="hero__sub" data-hero-fade>{hero.cards.focus}</p>
+      <div class="hero__ctas" data-hero-fade>
+        <a class="btn btn--primary btn--lg" href="#about" data-magnetic>About me<Icon name="down" size={20} /></a>
+        <a class="btn btn--ghost btn--lg" href="#contact" data-magnetic>Contact<Icon name="arrow" size={20} /></a>
+      </div>
+      <div class="hero__foot" data-hero-fade>
+        <p class="hero__invite">{hero.cards.invite} <a class="hero__link" href="#contact">Say hello<Icon name="arrow" size={16} /></a></p>
+        <ul class="socials" aria-label="Social links">
+          <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={19} /></a></li>
+          <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={19} /></a></li>
+          <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={19} /></a></li>
+          <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={19} /></a></li>
+        </ul>
+      </div>
     </div>
 
-    <ul class="socials" data-hero-fade aria-label="Social links">
-      <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>
-      <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={20} /></a></li>
-      <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
-      <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a></li>
-    </ul>
-
-    <a class="hero__seal" href="#about" aria-label="Scroll down to About" data-hero-fade>
-      <svg viewBox="0 0 160 160" class="hero__seal-ring" aria-hidden="true">
-        <defs><path id="seal" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
-        <text><textPath href="#seal" startOffset="0" textLength="385" lengthAdjust="spacing">SCROLL DOWN • SCROLL DOWN • SCROLL DOWN •</textPath></text>
-      </svg>
-      <span class="hero__seal-btn"><Icon name="down" size={28} /></span>
-    </a>
+    <div class="hero__visual">
+      <div class="hero__media" data-hero-media>
+        <span class="hero__arch" aria-hidden="true"></span>
+        <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 1100px) 520px, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </div>
+      <ul class="stickers" aria-label="What I work with" data-stickers>
+        {heroStickers.map((s, i) => (
+          <li class={`sticker sticker--${s.tone} sticker--p${i + 1}`} data-sticker><span>{s.label}</span></li>
+        ))}
+      </ul>
+      <p class="scribble hero__scribble" aria-hidden="true" data-hero-fade>psst, the stickers move
+        <svg viewBox="0 0 80 40"><path d="M4 8c22-4 44 2 58 22M62 30l-2-12M62 30l-12-2" /></svg>
+      </p>
+      <a class="hero__seal" href="#about" aria-label="Scroll down to About" data-hero-fade>
+        <svg viewBox="0 0 160 160" class="hero__seal-ring" aria-hidden="true">
+          <defs><path id="seal" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0" /></defs>
+          <text><textPath href="#seal" startOffset="0" textLength="385" lengthAdjust="spacing">SCROLL DOWN • SCROLL DOWN • SCROLL DOWN •</textPath></text>
+        </svg>
+        <span class="hero__seal-btn"><Icon name="down" size={24} /></span>
+      </a>
+    </div>
   </div>
 </section>
-<div class="stats-band">
-  <div class="container">
-    <ul class="stats" aria-label="Career highlights" data-stagger>
-      {hero.stats.map((s) => (
-        <li class="stat">
-          <span class="stat__value"><span data-count={s.value}>{s.value}</span>{s.suffix}</span>
-          <span class="stat__label">{s.label}</span>
-        </li>
-      ))}
-    </ul>
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track" data-ribbon>
+    {Array.from({ length: 4 }).map(() => hero.roles.map((r) => <span>{r}<i>✦</i></span>))}
   </div>
 </div>
-
