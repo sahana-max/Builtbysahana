@@ -1,43 +1,31 @@
 ---
 import { skills, tools } from '../data/site';
-import SectionTag from './SectionTag.astro';
-const tones = ['blue', 'sun', 'mint', 'lilac', 'peach', 'sky', 'ink'];
+const line = "Here's how I can help you";
 ---
-<section class="section skills" id="skills" aria-labelledby="skills-title">
-  <div class="container">
-    <div class="skills__head">
-      <div>
-        <SectionTag num="04" label="Toolkit" />
-        <h2 id="skills-title">Here's how I can help you</h2>
+<section class="skills tex-cream" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title" class="visually-hidden">{line}</h2>
+  <div class="mq" aria-hidden="true">
+    <div class="mq__row" data-mq="-1">{Array.from({ length: 3 }).map(() => <span>{line}<i>✦</i></span>)}</div>
+    <div class="mq__row mq__row--out" data-mq="1">{Array.from({ length: 3 }).map(() => <span>Toolkit<i>✦</i>Toolkit<i>✦</i></span>)}</div>
+  </div>
+  <ul class="tools" aria-label="Tools I work in" data-tools>
+    {tools.map((t, i) => (
+      <li class="tool" style={`--r:${[-6, 4, -3, 7, -5, 3, -7, 5, -2, 6][i % 10]}deg`} data-tool><span class="tool__n">{String(i + 1).padStart(2, '0')}</span><span class="tool__t">{t}</span></li>
+    ))}
+  </ul>
+  <div class="container meters">
+    {skills.map((g) => (
+      <div class="meter" data-meter>
+        <h3>{g.group}</h3>
+        <ul>
+          {g.items.map((i) => (
+            <li>
+              <div class="meter__head"><span>{i.name}</span><span class="meter__pct"><span data-count={i.level}>{i.level}</span>%</span></div>
+              <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}><span class="bar__fill" style={`width:${i.level}%`}></span></div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-
-    <div class="board" data-board>
-      <p class="board__label"><span aria-hidden="true">⌘</span> Tools I work in</p>
-      <p class="scribble board__note" aria-hidden="true">go on, tidy my desk</p>
-      <ul class="board__tools" aria-label="Tools I work in">
-        {tools.map((t, i) => (
-          <li class={`sticker sticker--${tones[i % tones.length]} tool`} style={`--i:${i}`} data-drag>{t}</li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="meters" data-stagger>
-      {skills.map((g, gi) => (
-        <div class={`meter meter--${['blue', 'sun', 'mint'][gi % 3]}`}>
-          <h3><span class="meter__n">{String(gi + 1).padStart(2, '0')}</span>{g.group}</h3>
-          <ul class="meter__list">
-            {g.items.map((i) => (
-              <li>
-                <div class="meter__head"><span>{i.name}</span><span class="meter__pct"><span data-count={i.level}>{i.level}</span>%</span></div>
-                <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}>
-                  <span class="bar__fill" style={`width:${i.level}%`}></span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    ))}
   </div>
 </section>

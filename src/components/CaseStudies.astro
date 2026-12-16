@@ -1,44 +1,40 @@
 ---
 import { Image } from 'astro:assets';
-import { caseStudies } from '../data/site';
+import { caseStudies, tools } from '../data/site';
 import Icon from './Icon.astro';
-import SectionTag from './SectionTag.astro';
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.jpg', { eager: true });
 const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
-const tones = ['blue', 'sun', 'mint', 'lilac'];
+const logos = [...caseStudies.map((c) => new URL(c.url).host.replace(/^www\./, '')), ...tools];
 ---
-<section class="section work" id="work" aria-labelledby="work-title" data-work>
+<section class="work tex-dark" id="work" aria-labelledby="work-title" data-work>
   <div class="work__pin" data-work-pin>
-    <div class="container work__head">
-      <div>
-        <SectionTag num="06" label="Work" />
-        <h2 id="work-title">Case studies</h2>
-      </div>
-      <div class="work__progress" aria-hidden="true"><span data-work-bar></span></div>
+    <h2 id="work-title" class="giant giant--dots work__giant">Case studies</h2>
+    <div class="work__stage" aria-hidden="true">
+      {caseStudies.map((c, i) => (
+        <figure class={`wshot${i === 0 ? ' is-active' : ''}`} data-wshot style={`--r:${[-4, 3, -2, 5][i % 4]}deg`}>
+          {img(c.image) && <Image src={img(c.image)} alt="" widths={[480, 800, 1100]} sizes="(min-width: 900px) 620px, 90vw" loading="lazy" />}
+        </figure>
+      ))}
     </div>
-    <div class="work__viewport" data-work-viewport>
-      <ul class="work__track" data-work-track>
+    <div class="work__info">
+      <div class="work__dots" aria-hidden="true">{caseStudies.map((_, i) => <i class={i === 0 ? 'is-active' : ''} data-wdot></i>)}</div>
+      <ol class="work__list">
         {caseStudies.map((c, i) => (
-          <li class={`proj proj--${tones[i % 4]}`} style={`--r:${i % 2 ? 1.4 : -1.2}deg`}>
-            <article class="proj__card">
-              <a class="proj__window" href={c.url} target="_blank" rel="noopener" aria-label={`Visit ${c.title} (opens in a new tab)`} data-cursor="Visit">
-                <span class="proj__bar" aria-hidden="true"><i></i><i></i><i></i><span class="proj__url">{new URL(c.url).host}</span></span>
-                <span class="proj__shot">
-                  {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800, 1100]} sizes="(min-width: 900px) 560px, 86vw" loading="lazy" />}
-                </span>
-              </a>
-              <div class="proj__body">
-                <p class="proj__meta"><span class="proj__n">{String(i + 1).padStart(2, '0')}</span><span class="chip">{c.tag}</span></p>
-                <h3>{c.title}</h3>
-                <p>{c.summary}</p>
-                <p class="proj__more">{c.detail}</p>
-                <a class="proj__link" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={16} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
-              </div>
-            </article>
+          <li class={`witem${i === 0 ? ' is-active' : ''}`} data-witem>
+            <figure class="witem__shot">
+              {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800]} sizes="90vw" loading="lazy" />}
+            </figure>
+            <p class="witem__tag"><span>{String(i + 1).padStart(2, '0')}</span>{c.tag}</p>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
+            <p class="witem__more">{c.detail}</p>
+            <a class="pill pill--light" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={16} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
           </li>
         ))}
-        <li class="proj proj--end"><a class="proj__next" href="#contact" data-cursor="Talk"><span class="scribble">yours next?</span><strong>Let's talk</strong><Icon name="up" size={28} /></a></li>
-      </ul>
+      </ol>
+    </div>
+    <div class="logos" aria-hidden="true">
+      <div class="logos__track" data-logos>{[...logos, ...logos].map((l) => <span>{l}</span>)}</div>
     </div>
   </div>
 </section>

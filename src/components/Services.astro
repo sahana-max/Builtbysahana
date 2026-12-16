@@ -1,32 +1,22 @@
 ---
 import { services } from '../data/site';
 import Icon from './Icon.astro';
-import SectionTag from './SectionTag.astro';
-const tones = ['sky', 'sun', 'mint', 'lilac'];
 ---
-<section class="section services" id="services" aria-labelledby="services-title">
-  <div class="container services__grid">
-    <div class="services__head">
-      <SectionTag num="03" label="Services" />
-      <h2 id="services-title">My best services</h2>
-      <p class="scribble services__note" aria-hidden="true">scroll, they stack up
-        <svg viewBox="0 0 60 50"><path d="M6 6c4 20 18 34 46 38M52 44l-12 2M52 44l-4-11" /></svg>
-      </p>
-    </div>
-    <ol class="stack" data-stack>
+<section class="services tex-cream cut cut--light" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <h2 id="services-title" class="mega">My best services</h2>
+    <ul class="strip" data-strip>
       {services.map((s, i) => (
-        <li class={`svc svc--${tones[i % 4]}`} style={`--i:${i}`} data-svc>
-          <article class="svc__card">
-            <div class="svc__top">
-              <span class="svc__num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="svc__icon"><Icon name={s.icon} size={30} /></span>
-            </div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-            <span class="svc__stamp" aria-hidden="true">✦ Service {String(i + 1).padStart(2, '0')} of {String(services.length).padStart(2, '0')}</span>
-          </article>
+        <li class={`strip__item strip__item--${i + 1}${i === 0 ? ' is-open' : ''}`} tabindex="0" data-strip-item>
+          <span class="strip__num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="strip__icon"><Icon name={s.icon} size={28} /></span>
+          <h3 class="strip__title">{s.title}</h3>
+          <p class="strip__text">{s.text}</p>
         </li>
       ))}
-    </ol>
+    </ul>
+    <div class="caption-row">
+      <a class="pill pill--dark" href="#contact" data-magnetic>Let's talk</a>
+    </div>
   </div>
 </section>
