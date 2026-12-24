@@ -6,6 +6,17 @@ import suit from '../assets/sahana-suit.png';
 const year = new Date().getFullYear();
 ---
 <footer class="footer" id="contact">
+  <div class="talk" data-talk>
+    <a class="talk__word" href={`mailto:${site.email}`} aria-label={`Let's talk - email ${site.email}`}>
+      <span class="talk__line"><span data-talk-line>Let's</span></span>
+      <span class="talk__line"><span data-talk-line>talk<span class="dot">.</span></span></span>
+    </a>
+    <figure class="talk__photo" data-footer-photo>
+      <span class="footer__glow" aria-hidden="true"></span>
+      <Image src={suit} alt="Sahana Kaushar in a navy suit" widths={[200, 340, 500]} sizes="(min-width: 960px) 200px, 140px" format="webp" quality={85} loading="lazy" />
+    </figure>
+    <a class="talk__mail" href={`mailto:${site.email}`}>{site.email}<Icon name="up" size={16} /></a>
+  </div>
   <div class="container footer__top">
     <div class="footer__col">
       <p class="chip-label chip-label--light">Navigate</p>
@@ -20,10 +31,6 @@ const year = new Date().getFullYear();
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>
-    <figure class="footer__photo" data-footer-photo>
-      <span class="footer__glow" aria-hidden="true"></span>
-      <Image src={suit} alt="Sahana Kaushar in a navy suit" widths={[160, 280, 420]} sizes="(min-width: 960px) 140px, 110px" format="webp" quality={85} loading="lazy" />
-    </figure>
     <a class="footer__up" href="#top" aria-label="Back to top"><Icon name="up" size={18} /></a>
   </div>
   <p class="footer__giant" aria-hidden="true" data-giant>{site.name}<span class="dot">.</span></p>

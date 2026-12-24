@@ -3,6 +3,7 @@ import { skills, tools } from '../data/site';
 const tone = ['y', 'w', 'd', 'g', 'w', 'y', 'w', 'd'];
 ---
 <section class="skills" id="skills" aria-labelledby="skills-title">
+  <span class="bg-num" aria-hidden="true" data-parallax="-30">05</span>
   <div class="container">
     <div class="sec-head sec-head--row">
       <div>
@@ -17,6 +18,12 @@ const tone = ['y', 'w', 'd', 'g', 'w', 'y', 'w', 'd'];
     <ul class="board" aria-label="Tools I work in" data-board>
       {tools.map((t, i) => <li class={`sticker sticker--${tone[i % tone.length]}`} data-sticker>{t}</li>)}
     </ul>
+  </div>
+  <div class="strips" aria-hidden="true">
+    <p class="strip strip--a"><span data-hscroll="-1">{[...tools, ...tools].map((t) => <>{t} <i>✦</i> </>)}</span></p>
+    <p class="strip strip--b"><span data-hscroll="1">{[...tools, ...tools].map((t) => <>{t} <i>✦</i> </>)}</span></p>
+  </div>
+  <div class="container">
     <div class="meters">
       {skills.map((g, gi) => (
         <div class="meter" data-reveal>

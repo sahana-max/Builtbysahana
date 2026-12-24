@@ -1,22 +1,28 @@
 ---
 import { services } from '../data/site';
 import Icon from './Icon.astro';
+const total = String(services.length).padStart(2, '0');
 ---
 <section class="notes" id="services" aria-labelledby="services-title">
-  <div class="container">
-    <div class="sec-head">
-      <p class="chip-label" data-reveal>Services</p>
-      <h2 id="services-title" class="h2" data-split>Core <span class="mark">expertise</span></h2>
-      <p class="note sec-head__note" data-reveal>three things I do every day ↓</p>
+  <span class="bg-num" aria-hidden="true" data-parallax="-30">02</span>
+  <div class="container notes__grid">
+    <div class="notes__head">
+      <div class="sec-head">
+        <p class="chip-label" data-reveal>Services</p>
+        <h2 id="services-title" class="h2" data-split>Core <span class="mark">expertise</span></h2>
+        <p class="note sec-head__note" data-reveal>three things I do every day ↓</p>
+      </div>
+      <p class="notes__count" aria-hidden="true"><span class="notes__cur"><span data-svc-reel>{services.map((_, i) => <span>0{i + 1}</span>)}</span></span><span class="notes__tot">/ {total}</span></p>
     </div>
-    <div class="notes__grid">
+    <div class="notes__stack">
       {services.map((s, i) => (
-        <article class={`sticky sticky--${i}`} data-sticky>
-          <span class="tape" aria-hidden="true"></span>
-          <p class="sticky__num">0{i + 1}</p>
-          <span class="sticky__ic"><Icon name={s.icon} size={22} /></span>
-          <h3 class="sticky__title">{s.title}</h3>
-          <ul class="sticky__items">{s.items.map((it) => <li><Icon name="check" size={14} />{it}</li>)}</ul>
+        <article class={`sticky sticky--${i}`} data-sticky style={`--i:${i}`}>
+          <div class="sticky__in" data-sticky-in>
+            <p class="sticky__num" aria-hidden="true">0{i + 1}</p>
+            <span class="sticky__ic"><Icon name={s.icon} size={24} /></span>
+            <h3 class="sticky__title">{s.title}</h3>
+            <ul class="sticky__items">{s.items.map((it) => <li><Icon name="check" size={14} />{it}</li>)}</ul>
+          </div>
         </article>
       ))}
     </div>
