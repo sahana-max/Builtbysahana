@@ -1,39 +1,37 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/about.png';
-import { about, aboutBubbles, education, hero, site, yearsExperience } from '../data/site';
+import profile from '../assets/profile.png';
+import { about, aboutBubbles, education, hero, site } from '../data/site';
 import Icon from './Icon.astro';
 const w = about.heading.split(' ');
 const headLead = w.slice(0, -3).join(' ');
 const headTail = w.slice(-3).join(' ');
-const [roleA, ...roleRest] = hero.roles;
+const cards = [portrait, profile, portrait];
 ---
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="container about__grid">
-    <div class="about__copy">
-      <p class="kicker" data-reveal>About me</p>
-      <h2 id="about-title" class="h2" data-split>{headLead} <em>{headTail}.</em></h2>
-      {about.paragraphs.map((p) => <p class="about__p" data-reveal>{p}</p>)}
-      <ul class="checks" data-reveal>{about.highlights.map((h) => <li><Icon name="check" size={16} />{h}</li>)}</ul>
-      <div class="about__meta" data-reveal>
-        <p><b>Education:</b> {education.degree}, {education.school}, {education.place}</p>
-        <p><b>Based in:</b> {site.location} · {site.timezone}</p>
+    <div class="stack-wrap">
+      <div class="stack" data-stack>
+        {hero.roles.map((r, i) => (
+          <figure class="polaroid" data-card style={`--i:${i}`}>
+            <span class="polaroid__img"><Image src={cards[i % cards.length]} alt="" widths={[300, 480]} sizes="300px" format="webp" loading="lazy" /></span>
+            <figcaption><span class="note">I'm a</span>{r}</figcaption>
+          </figure>
+        ))}
       </div>
-      <ul class="slashes" data-reveal>{aboutBubbles.map((b) => <li>{b}</li>)}</ul>
+      <p class="note stack__hint">click to shuffle the cards ↺</p>
     </div>
-    <div class="badge-wrap">
-      <div class="badge" data-badge>
-        <span class="badge__strap" aria-hidden="true"></span>
-        <span class="badge__clip" aria-hidden="true"></span>
-        <div class="badge__card">
-          <span class="badge__hole" aria-hidden="true"></span>
-          <figure class="badge__photo"><Image src={portrait} alt="" widths={[320, 520]} sizes="300px" format="webp" loading="lazy" /></figure>
-          <p class="badge__name">{site.name}</p>
-          <p class="badge__role">{roleA}</p>
-          <p class="badge__role2">{roleRest.join(' & ')}</p>
-          <div class="badge__foot"><span><b>{yearsExperience}+</b> years</span><span>{education.place}</span></div>
-        </div>
-      </div>
+    <div class="about__copy">
+      <p class="chip-label" data-reveal>About me</p>
+      <h2 id="about-title" class="h2" data-split>{headLead} <span class="mark">{headTail}</span></h2>
+      {about.paragraphs.map((p) => <p class="about__p" data-reveal>{p}</p>)}
+      <ul class="stat-cards" data-reveal>
+        {hero.stats.map((s) => <li><b><span data-count={s.value}>{s.value}</span>{s.suffix}</b><span>{s.label}</span></li>)}
+      </ul>
+      <ul class="checks" data-reveal>{about.highlights.map((h) => <li><Icon name="check" size={16} />{h}</li>)}</ul>
+      <p class="about__meta" data-reveal><b>Based in</b> {site.location} · {site.timezone}</p>
+      <ul class="tags" data-reveal>{aboutBubbles.map((b) => <li>{b}</li>)}</ul>
     </div>
   </div>
 </section>

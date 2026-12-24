@@ -1,37 +1,24 @@
 ---
-import { Image } from 'astro:assets';
-import profile from '../assets/profile.png';
 import { services } from '../data/site';
 import Icon from './Icon.astro';
-const orbit = ['code', 'layout', 'cart', 'search', 'chart', 'chat', 'users', 'sparkle'];
 ---
-<section class="svc" id="services" aria-labelledby="services-title" data-svc>
-  <div class="svc__pin" data-svc-pin>
-    <div class="container svc__grid">
-      <div class="svc__copy">
-        <p class="kicker" data-reveal>Services</p>
-        <h2 id="services-title" class="h2" data-split>Core <em>expertise.</em></h2>
-        <div class="svc__panels">
-          {services.map((s, i) => (
-            <article class="svc__panel" data-svc-panel>
-              <p class="svc__num"><span>{String(i + 1).padStart(2, '0')}</span> / {String(services.length).padStart(2, '0')}</p>
-              <h3 class="svc__title"><span class="svc__ic"><Icon name={s.icon} size={20} /></span>{s.title}</h3>
-              <ul class="slashes">{s.items.map((it) => <li>{it}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </div>
-      <div class="orbit" aria-hidden="true">
-        <div class="orbit__ring" data-orbit>
-          {orbit.map((ic, i) => (
-            <span class="orbit__node" style={`--a:${(360 / orbit.length) * i}deg`}><span class="orbit__ic" data-orbit-ic><Icon name={ic} size={20} /></span></span>
-          ))}
-        </div>
-        <div class="orbit__photo"><Image src={profile} alt="" widths={[360, 560]} sizes="280px" format="webp" loading="lazy" /></div>
-        <span class="orbit__active" data-orbit-active>
-          {services.map((s) => <span class="orbit__aic"><Icon name={s.icon} size={30} /></span>)}
-        </span>
-      </div>
+<section class="notes" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="sec-head">
+      <p class="chip-label" data-reveal>Services</p>
+      <h2 id="services-title" class="h2" data-split>Core <span class="mark">expertise</span></h2>
+      <p class="note sec-head__note" data-reveal>three things I do every day ↓</p>
+    </div>
+    <div class="notes__grid">
+      {services.map((s, i) => (
+        <article class={`sticky sticky--${i}`} data-sticky>
+          <span class="tape" aria-hidden="true"></span>
+          <p class="sticky__num">0{i + 1}</p>
+          <span class="sticky__ic"><Icon name={s.icon} size={22} /></span>
+          <h3 class="sticky__title">{s.title}</h3>
+          <ul class="sticky__items">{s.items.map((it) => <li><Icon name="check" size={14} />{it}</li>)}</ul>
+        </article>
+      ))}
     </div>
   </div>
 </section>

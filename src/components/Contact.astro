@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../assets/profile.png';
+import standing from '../assets/sahana-standing.png';
 import { contact, site } from '../data/site';
 import Icon from './Icon.astro';
 const cw = contact.heading.split(' ');
@@ -9,12 +9,12 @@ const cTail = cw[cw.length - 1];
 const topics = ['A project', 'A role', 'A question about my website'];
 ---
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="contact__glow" aria-hidden="true"></div>
-  <div class="contact__media" aria-hidden="true"><Image src={profile} alt="" widths={[480, 800]} sizes="40vw" format="webp" loading="lazy" /></div>
   <div class="container contact__grid">
+    <div class="contact__card" data-contact-card>
+      <div class="contact__media"><span class="contact__glow2" aria-hidden="true"></span><Image src={standing} alt="Sahana Kaushar standing on a rooftop terrace" widths={[240, 400, 560]} sizes="(min-width: 1000px) 220px, 180px" format="webp" quality={85} loading="lazy" /></div>
     <div class="contact__intro">
-      <p class="kicker" data-reveal>Contact</p>
-      <h2 id="contact-title" class="h2 contact__title" data-split>{cLead} <em>{cTail}.</em></h2>
+      <p class="chip-label chip-label--light" data-reveal>Contact</p>
+      <h2 id="contact-title" class="h2 contact__title" data-split>{cLead} <span class="mark">{cTail}!</span></h2>
       <p class="contact__text" data-reveal>{contact.text}</p>
       <a class="pill pill--solid pill--xl" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
       <ul class="contact-list" data-reveal>
@@ -23,6 +23,7 @@ const topics = ['A project', 'A role', 'A question about my website'];
         <li><a href={site.linkedin} rel="noopener" target="_blank"><Icon name="linkedin" size={18} />LinkedIn</a></li>
         <li><a href={site.github} rel="noopener" target="_blank"><Icon name="github" size={18} />GitHub</a></li>
       </ul>
+    </div>
     </div>
     <form class="form" data-reveal data-contact-form data-action={site.form.action} data-email={site.email} novalidate>
       {site.form.accessKey && <input type="hidden" name="access_key" value={site.form.accessKey} />}

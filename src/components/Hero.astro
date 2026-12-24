@@ -1,52 +1,47 @@
 ---
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
-import { hero, services, tools } from '../data/site';
+import { hero, site } from '../data/site';
 import Icon from './Icon.astro';
-const name = hero.lineOne;
 const [roleA, ...roleRest] = hero.roles;
-const parts = hero.headline.split(/(?<=\.)\s+/);
-const statement = parts.map((p, i) => ({ words: p.split(' '), italic: i === parts.length - 1 }));
+const stats = hero.stats.slice(0, 3);
 ---
-<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-  <div class="hero__stage" data-hero-stage>
-    <p class="hero__hello" data-hero-fade>{hero.eyebrow}</p>
-    <h1 id="hero-title" class="hero__name" aria-label={`${name} - ${hero.lineTwo}`}>
-      {name.split('').map((c) => c === ' ' ? <span class="hero__gap" aria-hidden="true"> </span> : <span class="hero__ch" aria-hidden="true" data-ch>{c}</span>)}
-    </h1>
-    <div class="hero__photo" data-hero-photo>
-      <span class="hero__halo" aria-hidden="true"></span>
-      <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 34vw, 80vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
-    </div>
-    <div class="hero__left" data-hero-fade>
-      <p class="hero__role">{roleA}<em>&amp; {roleRest.join(' & ')}</em></p>
-      <p class="hero__cap">{hero.cards.about}</p>
-      <div class="hero__ctas">
-        <a class="pill pill--solid" href="#contact">Contact<Icon name="up" size={14} /></a>
-        <a class="pill pill--dark" href="#work">View my work<Icon name="arrow" size={14} /></a>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="note hero__hi" data-hero-fade>Hi there, I'm <span aria-hidden="true">👋</span></p>
+      <h1 id="hero-title" class="hero__name">
+        <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
+        <span class="line-mask"><span class="line" data-hero-line>Kaushar<span class="dot">.</span></span></span>
+        <span class="visually-hidden"> - {hero.lineTwo}</span>
+        <svg class="swoosh hero__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M4,16 C60,6 120,4 170,10 S260,20 296,8" /></svg>
+      </h1>
+      <p class="hero__role" data-hero-fade><b>{roleA}</b> <span class="spark">✦</span> {roleRest.join(' & ')}</p>
+      <p class="hero__headline" data-hero-fade>{hero.headline}</p>
+      <p class="hero__cap" data-hero-fade>{hero.cards.about}</p>
+      <ul class="hero__stats" data-hero-fade>
+        {stats.map((s) => <li><b><span data-count={s.value}>{s.value}</span>{s.suffix}</b><span>{s.label}</span></li>)}
+      </ul>
+      <div class="hero__ctas" data-hero-fade>
+        <a class="pill pill--solid" href="#work">See my work<Icon name="arrow" size={15} /></a>
+        <a class="pill pill--line" href="#contact">Message me</a>
       </div>
     </div>
-    <ul class="hero__list" data-hero-fade aria-label="What I do">
-      {services.map((s) => <li><Icon name={s.icon} size={16} />{s.title}</li>)}
-    </ul>
-    <span class="hero__circle" aria-hidden="true" data-hero-circle></span>
+    <div class="hero__visual" data-hero-visual>
+      <p class="note hero__note" data-hero-fade>move your cursor,<br />I'll look at it!
+        <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M4,6 C30,4 56,12 70,32 M70,32 l-10,-3 M70,32 l1,-10" /></svg>
+      </p>
+      <span class="hero__blob" aria-hidden="true"></span>
+      <span class="hero__ring" aria-hidden="true"></span>
+      <div class="hero__photo" data-look>
+        <Image src={profile} alt={hero.imageAlt} widths={[420, 640, 900]} sizes="(min-width: 1000px) 40vw, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </div>
+      <ul class="hero__social" aria-label="Social links">
+        <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={17} /></a></li>
+        <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={17} /></a></li>
+        <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={17} /></a></li>
+        <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={17} /></a></li>
+      </ul>
+    </div>
   </div>
 </section>
-
-<section class="statement" aria-label="Headline" data-statement>
-  <p class="statement__text">
-    {statement.map((line) => (
-      <span class={`statement__line${line.italic ? ' statement__line--em' : ''}`}>
-        {line.words.map((w) => <span class="sw" data-sw>{w}</span>)}
-      </span>
-    ))}
-  </p>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  {[0, 1].map((row) => (
-    <div class={`marquee__row marquee__row--${row}`} data-marquee={row}>
-      {[0, 1].map(() => <span class="marquee__set">{(row ? [...tools].reverse() : tools).map((t) => <span class="marquee__item">{t}<i>✦</i></span>)}</span>)}
-    </div>
-  ))}
-</div>

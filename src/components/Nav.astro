@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../assets/about.png';
 import { nav, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <header class="nav" data-nav>
-  <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>{site.name}<span class="dot">.</span></a>
+  <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}><Image class="nav__avatar" src={avatar} alt="" widths={[72]} sizes="36px" format="webp" />{site.name}<span class="dot">.</span></a>
   <nav aria-label="Primary" class="nav__links">
     <ul>{nav.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}</ul>
   </nav>

@@ -6,11 +6,11 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer__top">
     <div class="footer__col">
-      <p class="kicker">Navigate</p>
+      <p class="chip-label chip-label--light">Navigate</p>
       <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </div>
     <div class="footer__col">
-      <p class="kicker">Elsewhere</p>
+      <p class="chip-label chip-label--light">Elsewhere</p>
       <ul>
         <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
         <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>

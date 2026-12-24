@@ -1,18 +1,10 @@
 ---
-import { Image } from 'astro:assets';
-import profile from '../assets/profile.png';
-import { tools } from '../data/site';
-const cycle = tools.slice(0, 6);
 ---
 <div class="preloader" aria-hidden="true">
-  <div class="pre__name">
-    <span class="pre__outline">Sahana</span>
-    <span class="pre__fill" data-pre-fill>Sahana</span>
+  <div class="pre__inner">
+    <p class="pre__hi">Hi there, I'm</p>
+    <p class="pre__name">Sahana<span class="dot">.</span></p>
+    <svg class="pre__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none"><path data-pre-swoosh d="M4,16 C60,6 120,4 170,10 S260,20 296,8" /></svg>
+    <p class="pre__count"><span data-preloader-count>0</span>%</p>
   </div>
-  <div class="pre__photo" data-pre-photo>
-    <Image src={profile} alt="" widths={[480, 760]} sizes="40vw" format="webp" loading="eager" />
-  </div>
-  <p class="pre__tool"><span data-pre-tool data-tools={cycle.join('|')}>{cycle[0]}</span></p>
-  <p class="pre__count"><span data-preloader-count>0</span></p>
-  <div class="pre__cols" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <i></i>)}</div>
 </div>
