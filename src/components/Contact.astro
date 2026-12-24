@@ -25,20 +25,5 @@ const topics = ['A project', 'A role', 'A question about my website'];
       </ul>
     </div>
     </div>
-    <form class="form" data-reveal data-contact-form data-action={site.form.action} data-email={site.email} novalidate>
-      {site.form.accessKey && <input type="hidden" name="access_key" value={site.form.accessKey} />}
-      <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <fieldset class="topics">
-        <legend>What's it about?</legend>
-        {topics.map((t, i) => (
-          <label class="topic"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>
-        ))}
-      </fieldset>
-      <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
-      <label class="field">Email<input type="email" name="email" autocomplete="email" required /></label>
-      <label class="field">Message<textarea name="message" rows="4" required></textarea></label>
-      <button class="pill pill--dark form__send" type="submit">Send message<Icon name="arrow" size={18} /></button>
-      <p class="form__status" role="status" aria-live="polite" data-form-status></p>
-    </form>
   </div>
 </section>

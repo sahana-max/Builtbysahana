@@ -301,7 +301,7 @@ html.menu-open { overflow: hidden; }
 .hp { position: absolute; left: -9999px; }
 .form__send { justify-self: start; }
 .form__status { min-height: 1.5em; color: var(--ink); }
-@media (min-width: 1000px) { .contact__grid { grid-template-columns: 1.45fr 1fr; align-items: stretch; } .contact__media { width: 38%; } }
+@media (min-width: 1000px) { .contact__grid { grid-template-columns: 1fr; } .contact__media { width: 38%; } }
 @media (max-width: 999px) { .contact__media { position: relative; right: auto; width: min(70%, 320px); margin: 30px auto -64px; order: 2; } .contact__card { padding-bottom: 64px; } }
 
 /* ---------- Footer ---------- */
@@ -379,3 +379,4 @@ html.menu-open { overflow: hidden; }
 .reduce-motion .loop, html:not(.js) .loop { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 .reduce-motion .loop__track, html:not(.js) .loop__track { animation: none; padding-right: 28px; }
 .reduce-motion .loop__track > [aria-hidden='true'], html:not(.js) .loop__track > [aria-hidden='true'] { display: none; }
+@media (min-width: 1000px) { .contact__intro { max-width: 640px; } .contact__media { right: 9%; } }
