@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.png';
 import { contact, site } from '../data/site';
 import Icon from './Icon.astro';
 const cw = contact.heading.split(' ');
@@ -7,11 +9,14 @@ const cTail = cw[cw.length - 1];
 const topics = ['A project', 'A role', 'A question about my website'];
 ---
 <section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="contact__media" aria-hidden="true"><Image src={profile} alt="" widths={[480, 800]} sizes="40vw" format="webp" loading="lazy" /></div>
   <div class="container contact__grid">
     <div class="contact__intro">
-      <h2 id="contact-title" class="h2 contact__title" data-split>{cLead} <span class="hl">{cTail}</span></h2>
+      <p class="label" data-reveal><span>(07)</span> Contact</p>
+      <h2 id="contact-title" class="h2 contact__title" data-split>{cLead} <em>{cTail}</em><span class="dot">.</span></h2>
       <p class="contact__text" data-reveal>{contact.text}</p>
-      <a class="pill pill--solid pill--xl" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
+      <a class="pill pill--light pill--xl" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
       <ul class="contact-list" data-reveal>
         <li><a href={`tel:${site.phoneHref}`}><Icon name="phone" size={18} />{site.phone}</a></li>
         <li><a href={site.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} />WhatsApp</a></li>
@@ -31,7 +36,7 @@ const topics = ['A project', 'A role', 'A question about my website'];
       <label class="field">Name<input type="text" name="name" autocomplete="name" required /></label>
       <label class="field">Email<input type="email" name="email" autocomplete="email" required /></label>
       <label class="field">Message<textarea name="message" rows="4" required></textarea></label>
-      <button class="pill pill--solid form__send" type="submit">Send message<Icon name="arrow" size={18} /></button>
+      <button class="pill pill--red form__send" type="submit">Send message<Icon name="arrow" size={18} /></button>
       <p class="form__status" role="status" aria-live="polite" data-form-status></p>
     </form>
   </div>

@@ -1,25 +1,23 @@
 ---
 import { experience } from '../data/site';
 const last = experience.length - 1;
+const rows = experience.map((e, i) => ({ ...e, i })).reverse();
 ---
 <section class="path" id="experience" aria-labelledby="exp-title">
-  <span class="dots dots--path" aria-hidden="true"></span>
   <div class="container">
-    <div class="path__head">
-      <p class="kicker" data-reveal>Experience</p>
-      <h2 id="exp-title" class="h2" data-split>The path I've <span class="hl">taken</span></h2>
+    <div class="sec-head">
+      <p class="label" data-reveal><span>(04)</span> Experience</p>
+      <h2 id="exp-title" class="h2" data-split>The path I've <em>taken</em><span class="dot">.</span></h2>
     </div>
-    <ol class="tl" data-tl>
-      <span class="tl__line" aria-hidden="true"><i data-tl-fill></i></span>
-      {experience.map((e, i) => (
-        <li class={`tl__row${i % 2 ? ' tl__row--r' : ''}${i === last ? ' tl__row--now' : ''}`} data-tl-row>
-          <span class="tl__dot" aria-hidden="true"></span>
-          <article class="tl__card">
-            <p class="tl__period">{e.period}{i === last && <span class="tl__now">Now</span>}</p>
-            <h3 class="tl__role">{e.role}</h3>
-            <p class="tl__co">{e.company} <span class="tl__loc">{e.location}</span></p>
-            <ul class="tl__list">{e.points.map((p) => <li>{p}</li>)}</ul>
-          </article>
+    <ol class="rows">
+      {rows.map((e) => (
+        <li class={`row${e.i === last ? ' row--now' : ''}`} data-row>
+          <p class="row__period">{e.period}{e.i === last && <span class="row__now">Now</span>}</p>
+          <div class="row__main">
+            <h3 class="row__role">{e.role}</h3>
+            <p class="row__co">{e.company} <span>· {e.location}</span></p>
+          </div>
+          <ul class="row__list">{e.points.map((p) => <li>{p}</li>)}</ul>
         </li>
       ))}
     </ol>

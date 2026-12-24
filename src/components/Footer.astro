@@ -4,14 +4,22 @@ import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
-  <div class="container footer__inner">
-    <a href="#top" class="footer__brand">{site.name}<span class="nav__dot">.</span></a>
-    <ul class="footer__links">
-      {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-      <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
-    </ul>
-    <a class="round round--solid footer__top" href="#top" aria-label="Back to top"><Icon name="up" size={18} /></a>
+  <div class="container footer__top">
+    <div class="footer__col">
+      <p class="label"><span>—</span> Navigate</p>
+      <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div class="footer__col">
+      <p class="label"><span>—</span> Elsewhere</p>
+      <ul>
+        <li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={site.github} rel="noopener" target="_blank">GitHub</a></li>
+        <li><a href={site.whatsapp} rel="noopener" target="_blank">WhatsApp</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+    <a class="footer__up" href="#top" aria-label="Back to top"><Icon name="up" size={18} /></a>
   </div>
+  <p class="footer__giant" aria-hidden="true" data-giant>{site.name}<span class="dot">.</span></p>
   <div class="container footer__legal"><p>&copy; {year} {site.name}. Based in {site.location}.</p></div>
 </footer>
