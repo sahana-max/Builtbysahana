@@ -2,37 +2,23 @@
 import { services } from '../data/site';
 import Icon from './Icon.astro';
 ---
-<section class="expertise" id="services" aria-labelledby="services-title" data-exp>
-  <span class="squiggle squiggle--exp" aria-hidden="true"></span>
-  <div class="expertise__pin" data-exp-pin>
-    <div class="container expertise__grid">
-      <div class="expertise__copy">
-        <p class="kicker" data-reveal>Services</p>
-        <h2 id="services-title" class="h2" data-split>Core <span class="hl">expertise</span></h2>
-        <ol class="tabs" aria-hidden="true">
-          {services.map((s, i) => (
-            <li class={`tab${i === 0 ? ' is-active' : ''}`} data-xp-tab>
-              <span class="tab__num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="tab__title">{s.title}</span>
-              <span class="tab__bar"><i data-xp-bar></i></span>
-            </li>
-          ))}
-        </ol>
-        <a class="pill pill--solid expertise__cta" href="#contact">Let's talk</a>
-      </div>
-
-      <div class="deck" data-deck>
-        {services.map((s, i) => (
-          <article class={`dcard${i === 0 ? ' is-active' : ''}`} data-xp>
-            <div class="dcard__top">
-              <span class="dcard__icon"><Icon name={s.icon} size={28} /></span>
-              <span class="dcard__count">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
-            </div>
-            <h3 class="dcard__title">{s.title}</h3>
-            <ul class="dcard__items">{s.items.map((it) => <li><Icon name="check" size={16} />{it}</li>)}</ul>
-          </article>
-        ))}
-      </div>
+<section class="notes" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="sec-head">
+      <p class="chip-label" data-reveal>Services</p>
+      <h2 id="services-title" class="h2" data-split>Core <span class="mark">expertise</span></h2>
+      <p class="note sec-head__note" data-reveal>three things I do every day ↓</p>
+    </div>
+    <div class="notes__grid">
+      {services.map((s, i) => (
+        <article class={`sticky sticky--${i}`} data-sticky>
+          <span class="tape" aria-hidden="true"></span>
+          <p class="sticky__num">0{i + 1}</p>
+          <span class="sticky__ic"><Icon name={s.icon} size={22} /></span>
+          <h3 class="sticky__title">{s.title}</h3>
+          <ul class="sticky__items">{s.items.map((it) => <li><Icon name="check" size={14} />{it}</li>)}</ul>
+        </article>
+      ))}
     </div>
   </div>
 </section>

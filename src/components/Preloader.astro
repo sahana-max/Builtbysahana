@@ -1,17 +1,10 @@
 ---
-import { hero } from "../data/site";
 ---
 <div class="preloader" aria-hidden="true">
-  <div class="preloader__center">
-    <span class="preloader__mark">S</span>
-    <span class="preloader__name">
-      <span class="preloader__mask"><span>Sahana</span></span>
-      <span class="preloader__mask"><span>Kaushar</span></span>
-    </span>
-    <span class="preloader__role">{hero.lineTwo}</span>
-  </div>
-  <div class="preloader__foot">
-    <span class="preloader__count"><span data-preloader-count>0</span>%</span>
-    <span class="preloader__bar"><i data-preloader-bar></i></span>
+  <div class="pre__inner">
+    <p class="pre__hi">Hi there, I'm</p>
+    <p class="pre__name">Sahana<span class="dot">.</span></p>
+    <svg class="pre__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none"><path data-pre-swoosh d="M4,16 C60,6 120,4 170,10 S260,20 296,8" /></svg>
+    <p class="pre__count"><span data-preloader-count>0</span>%</p>
   </div>
 </div>

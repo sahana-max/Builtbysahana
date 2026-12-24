@@ -1,27 +1,49 @@
 ---
-import { experience } from '../data/site';
+import { Image } from 'astro:assets';
+import portrait from '../assets/about.png';
+import profile from '../assets/profile.png';
+import { experience, education } from '../data/site';
 const last = experience.length - 1;
+const pics = [portrait, profile];
 ---
-<section class="path" id="experience" aria-labelledby="exp-title">
-  <span class="dots dots--path" aria-hidden="true"></span>
+<section class="road" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <div class="path__head">
-      <p class="kicker" data-reveal>Experience</p>
-      <h2 id="exp-title" class="h2" data-split>The path I've <span class="hl">taken</span></h2>
+    <div class="sec-head sec-head--center">
+      <p class="chip-label" data-reveal>My journey</p>
+      <h2 id="exp-title" class="h2" data-split>The path I've <span class="mark">taken</span></h2>
+      <p class="note sec-head__note" data-reveal>follow the road ↓</p>
     </div>
-    <ol class="tl" data-tl>
-      <span class="tl__line" aria-hidden="true"><i data-tl-fill></i></span>
-      {experience.map((e, i) => (
-        <li class={`tl__row${i % 2 ? ' tl__row--r' : ''}${i === last ? ' tl__row--now' : ''}`} data-tl-row>
-          <span class="tl__dot" aria-hidden="true"></span>
-          <article class="tl__card">
-            <p class="tl__period">{e.period}{i === last && <span class="tl__now">Now</span>}</p>
-            <h3 class="tl__role">{e.role}</h3>
-            <p class="tl__co">{e.company} <span class="tl__loc">{e.location}</span></p>
-            <ul class="tl__list">{e.points.map((p) => <li>{p}</li>)}</ul>
-          </article>
+    <div class="road__wrap" data-road>
+      <svg class="road__svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="road__base" d="M500,0 C500,90 840,110 840,220 S180,340 180,470 S820,600 820,720 S500,860 500,1000" />
+        <path class="road__line" data-road-line d="M500,0 C500,90 840,110 840,220 S180,340 180,470 S820,600 820,720 S500,860 500,1000" />
+      </svg>
+      <span class="road__walker" aria-hidden="true" data-walker><Image src={profile} alt="" widths={[96]} sizes="48px" format="webp" loading="lazy" /></span>
+      <ol class="road__stops">
+        <li class="stop stop--edu" data-stop>
+          <div class="stop__card">
+            <p class="stop__year">{education.place}</p>
+            <h3 class="stop__role">{education.degree}</h3>
+            <p class="stop__co">{education.school}</p>
+          </div>
         </li>
-      ))}
-    </ol>
+        {experience.map((e, i) => (
+          <li class={`stop${i % 2 ? '' : ' stop--r'}`} data-stop>
+            <div class="stop__card">
+              <span class="tape" aria-hidden="true"></span>
+              <p class="stop__year">{e.period}{i === last && <span class="stop__now">Now</span>}</p>
+              <h3 class="stop__role">{e.role}</h3>
+              <p class="stop__co">{e.company} · {e.location}</p>
+              <ul class="stop__list">{e.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+            {i % 2 === 1 && (
+              <figure class="stop__pic polaroid polaroid--sm" aria-hidden="true">
+                <span class="polaroid__img"><Image src={pics[(i >> 1) % 2]} alt="" widths={[220, 360]} sizes="200px" format="webp" loading="lazy" /></span>
+              </figure>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
