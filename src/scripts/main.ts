@@ -297,6 +297,8 @@ function initReveals() {
       gsap.fromTo(r, { y: 0, yPercent: 0 }, { y: 0, yPercent: -d * 10, duration: 1.6 + j * 0.25, delay: i * 0.1, ease: 'power3.inOut', scrollTrigger: { trigger: n, start: 'top 88%' } });
     });
   });
+  const fp = $('[data-footer-photo]');
+  if (fp) gsap.from(fp, { yPercent: 25, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: fp, start: 'top 90%' } });
   const card = $('[data-contact-card]');
   if (card) {
     gsap.from(card, { scale: 0.92, y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } });
