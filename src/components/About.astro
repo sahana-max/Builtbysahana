@@ -25,6 +25,10 @@ const deck = [portrait, ...Object.values(shots).map((m) => m.default).slice(0, 2
     </div>
   </div>
 
+  <div class="container about__intro">
+    {about.paragraphs.slice(1).map((para) => <p>{para}</p>)}
+  </div>
+
   <div class="container about__details">
     <div class="about__col">
             <ul class="checks">

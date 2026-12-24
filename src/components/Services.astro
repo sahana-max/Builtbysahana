@@ -4,14 +4,14 @@ import Icon from './Icon.astro';
 ---
 <section class="services tex-cream cut cut--light" id="services" aria-labelledby="services-title">
   <div class="container">
-    <h2 id="services-title" class="mega">My best services</h2>
+    <h2 id="services-title" class="mega">Core expertise</h2>
     <ul class="strip" data-strip>
       {services.map((s, i) => (
         <li class={`strip__item strip__item--${i + 1}${i === 0 ? ' is-open' : ''}`} tabindex="0" data-strip-item>
           <span class="strip__num">{String(i + 1).padStart(2, '0')}</span>
           <span class="strip__icon"><Icon name={s.icon} size={28} /></span>
           <h3 class="strip__title">{s.title}</h3>
-          <p class="strip__text">{s.text}</p>
+          <ul class="strip__text strip__list">{s.items.map((it) => <li>{it}</li>)}</ul>
         </li>
       ))}
     </ul>

@@ -422,3 +422,19 @@ html.menu-open { overflow: hidden; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 .about__based { margin-top: 22px; }
+
+/* Hero headline */
+.hero__headline { margin-top: 14px; font-size: clamp(.95rem, 1.35vw, 1.25rem); font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+/* About intro paragraphs */
+.about__intro { display: grid; gap: 20px; padding-bottom: 48px; }
+.about__intro p { color: var(--cream); font-size: 1.05rem; line-height: 1.65; max-width: 52ch; }
+@media (min-width: 900px) { .about__intro { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+/* Expertise lists */
+.strip__list { display: grid; gap: 6px; padding: 0; }
+.strip__list li { position: relative; padding-left: 16px; font-weight: 600; }
+.strip__list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: currentColor; transform: rotate(45deg); opacity: .7; }
+@media (min-width: 1000px) {
+  .strip { height: 480px; }
+  .strip__item.is-open { flex-grow: 2.4; }
+  .strip__item.is-open .strip__text { max-height: 300px; }
+}

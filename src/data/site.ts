@@ -10,9 +10,9 @@ export const yearsExperience = 6; // shown as "6+ years"
 export const site = {
   url: 'https://sahanakaushar.com', // TODO: your real domain (also in astro.config.mjs + public/robots.txt)
   name: 'Sahana Kaushar',
-  title: 'Sahana Kaushar | Web Developer & Customer Success Manager',
+  title: 'Sahana Kaushar | Customer Success Manager, Web Developer & SEO Specialist',
   description:
-    'Sahana Kaushar is a web developer and Customer Success Manager from India. WordPress developer since 2019, now helping clients succeed through onboarding, support and retention.',
+    'Sahana Kaushar is a Customer Success Manager, Web Developer and SEO Specialist from India, building modern, responsive websites, implementing SEO strategies and managing client relationships.',
   tagline:
     'I combine hands-on web development with calm, proactive customer success.',
   location: 'India',
@@ -41,8 +41,9 @@ export const nav = [
 export const hero = {
   eyebrow: 'Hello, I am',
   lineOne: 'Sahana Kaushar',
-  lineTwo: 'Web Developer & Customer Success Manager',
-  roles: ['Customer Success Manager', 'Web Developer', 'WordPress Developer'],
+  lineTwo: 'Customer Success Manager | Web Developer | SEO Specialist',
+  headline: 'Building Digital Experiences. Driving Growth. Creating Impact.',
+  roles: ['Customer Success Manager', 'Web Developer', 'SEO Specialist'],
   // TODO: replace placeholder stats with your real numbers
   stats: [
     { value: yearsExperience, suffix: '+', label: 'Years of experience' },
@@ -50,7 +51,7 @@ export const hero = {
     { value: 300, suffix: '+', label: 'Websites built & maintained' },
     { value: 200, suffix: '+', label: 'Tickets resolved' },
   ],
-  imageAlt: 'Sahana Kaushar, web developer and Customer Success Manager, smiling while working on a laptop',
+  imageAlt: 'Sahana Kaushar, Customer Success Manager, Web Developer and SEO Specialist, smiling while working on a laptop',
   cards: {
     about: 'Web and WordPress developer since 2019, now helping clients succeed through support and care.',
     focus: 'Client support, onboarding and retention, backed by web development and template design.',
@@ -61,7 +62,10 @@ export const hero = {
 export const about = {
   heading: 'From building websites to caring for the people behind them',
   paragraphs: [
-    'I have been a WordPress developer since 2019, building sites, converting Figma designs and fixing what breaks. Since October 2026 I have been a Customer Success Manager, using that technical background to support clients clearly and calmly.',
+    'I am a Web Developer and Customer Success Manager with experience in building modern, responsive websites, implementing SEO strategies, and managing client relationships.',
+    'My expertise includes website development using WordPress, Elementor, Gutenberg, Astro, and EmDash, along with modern AI-powered development workflows using Claude AI and Claude Code.',
+    'Beyond development, I work on technical and on-page SEO implementation, schema markup, website optimization, and managing SEO projects and client communication.',
+    'I bring together development, SEO, and customer success to create effective digital experiences and help businesses grow.',
   ],
   highlights: [
     'Developer depth, so I understand the problem behind the ticket',
@@ -69,26 +73,42 @@ export const about = {
   ],
 };
 
+// Core expertise
 export const services = [
   {
     icon: 'code',
-    title: 'Web development & template design',
-    text: 'Figma to WordPress conversions, reusable template design, Elementor and Gutenberg builds and WooCommerce stores, built to be easy to support.',
+    title: 'Web Development',
+    items: [
+      'Website Development',
+      'WordPress',
+      'Elementor & Gutenberg',
+      'Astro & EmDash',
+      'HTML, CSS & JavaScript',
+      'AI-Powered Development with Claude Code',
+    ],
   },
   {
     icon: 'search',
-    title: 'On-page & schema implementation',
-    text: 'Implementing on-page changes (titles, headings, internal links, content structure) and adding structured data (schema) to client sites.',
+    title: 'SEO & Optimization',
+    items: [
+      'On-Page SEO',
+      'Technical SEO',
+      'Schema Markup',
+      'Meta Title & Description Optimization',
+      'Google Analytics 4 & Search Console',
+    ],
   },
   {
     icon: 'users',
-    title: 'Rank Math SEO client handling',
-    text: 'Setting up Rank Math on WordPress sites and handling clients who use it: configuring it, answering their questions and fixing what it flags.',
-  },
-  {
-    icon: 'inbox',
-    title: 'Ticket, email support & client success',
-    text: 'Fast, friendly, well-documented ticket and email responses, plus onboarding, check-ins, escalation handling and proactive recommendations that keep clients growing with you.',
+    title: 'Customer Success & Project Management',
+    items: [
+      'Client Onboarding',
+      'SEO Client Management',
+      'Client Communication',
+      'SEO Ticket Management',
+      'Project Coordination',
+      'Client Feedback & Follow-ups',
+    ],
   },
 ];
 
@@ -129,6 +149,11 @@ export const tools = [
   'Figma',
   'Elementor',
   'Gutenberg',
+  'Astro',
+  'EmDash',
+  'Claude Code',
+  'Google Analytics 4',
+  'Search Console',
   'WooCommerce',
   'Rank Math',
   'JavaScript', // TODO: confirm/add your real stack
