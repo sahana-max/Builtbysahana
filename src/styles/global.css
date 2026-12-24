@@ -208,21 +208,8 @@ html.menu-open { overflow: hidden; }
 .sticky__items svg { flex: none; margin-top: 5px; color: var(--green); }
 @media (min-width: 900px) { .notes__grid { grid-template-columns: repeat(3, 1fr); } }
 
-/* ---------- Work: messy table ---------- */
-.work { padding: 110px 0; }
-.table { position: relative; display: grid; gap: 40px; padding: 40px; border-radius: 32px; background: var(--bg-2); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6), inset 0 -20px 40px -30px rgba(15, 61, 46, .25); }
-.wcard { position: relative; display: grid; gap: 8px; justify-items: start; align-content: start; padding: 14px 14px 22px; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); will-change: transform; }
-.wcard__shot { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--white); margin-bottom: 8px; }
-.wcard__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1s var(--ease); }
-.wcard:hover .wcard__shot img { transform: scale(1.05); }
-.wcard__tag { font-family: var(--hand); font-size: 1.3rem; color: var(--orange); line-height: 1; }
-.wcard__title { font-size: 1.5rem; font-weight: 900; }
-.wcard__text { color: var(--ink); font-size: .95rem; }
-.wcard__more { font-size: .86rem; margin-bottom: 6px; }
-.wcard--1 .tape { background: rgba(220, 235, 221, .9); }
-.wcard--3 .tape { background: rgba(242, 104, 60, .45); }
-@media (min-width: 900px) { .table { grid-template-columns: repeat(2, 1fr); gap: 48px; padding: 56px; } }
-@media (max-width: 639px) { .table { padding: 26px 16px; border-radius: 24px; } }
+/* ---------- Work ---------- */
+.work { padding: 110px 0 90px; }
 
 /* ---------- Journey: the road ---------- */
 .road { padding: 110px 0 130px; }
@@ -365,3 +352,30 @@ html.menu-open { overflow: hidden; }
   .contact__media { position: relative; right: auto; top: auto; height: 440px; margin: 36px auto -64px; order: 2; }
 }
 @media (max-width: 959px), (hover: none) { .hero__note { display: none; } }
+
+/* ---------- Work: endless carousel ---------- */
+.loop { position: relative; overflow: hidden; padding: 16px 0 40px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.loop__track { display: flex; gap: 28px; width: max-content; padding-left: 28px; animation: loop 42s linear infinite; }
+.loop:hover .loop__track, .loop:focus-within .loop__track, .loop.is-paused .loop__track { animation-play-state: paused; }
+@keyframes loop { to { transform: translateX(-50%); } }
+.pcard { flex: none; width: min(78vw, 380px); }
+.pcard__link { display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow), 0 0 0 1px rgba(19, 35, 28, .05); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.pcard__link:hover, .pcard__link:focus-visible { transform: translateY(-10px); box-shadow: 0 36px 56px -32px rgba(15, 61, 46, .6), 0 0 0 2px var(--yellow); }
+.pcard__shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--white); }
+.pcard__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+.pcard__link:hover .pcard__shot img { transform: scale(1.06); }
+.pcard__num { position: absolute; left: 14px; top: 12px; padding: 3px 11px; border-radius: 999px; background: var(--deep); color: var(--yellow); font-family: var(--mono); font-size: .74rem; font-weight: 600; }
+.pcard__body { flex: 1; display: grid; gap: 8px; align-content: start; justify-items: start; padding: 20px 22px 22px; }
+.pcard--1 .pcard__body { background: linear-gradient(180deg, var(--paper), #F3F8F3); }
+.pcard--2 .pcard__body { background: linear-gradient(180deg, var(--paper), #FFF7DA); }
+.pcard__title { font-size: 1.45rem; font-weight: 900; }
+.pcard__text { font-size: .93rem; color: var(--ink); }
+.pcard__tag { padding: 4px 12px; border-radius: 999px; background: var(--yellow-soft); color: var(--ink); font-size: .78rem; font-weight: 700; }
+.pcard--1 .pcard__tag, .pcard--3 .pcard__tag { background: var(--mint); }
+.pcard__more { font-size: .85rem; }
+.pcard__cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-weight: 800; color: var(--ink); border-bottom: 2px solid var(--yellow); }
+.pcard__link:hover .pcard__cta svg { transform: translate(2px, -2px); }
+.pcard__cta svg { transition: transform .3s var(--ease); }
+.reduce-motion .loop, html:not(.js) .loop { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+.reduce-motion .loop__track, html:not(.js) .loop__track { animation: none; padding-right: 28px; }
+.reduce-motion .loop__track > [aria-hidden='true'], html:not(.js) .loop__track > [aria-hidden='true'] { display: none; }

@@ -188,6 +188,13 @@ function initBoard() {
   });
 }
 
+/** Work carousel: tap pauses it on touch screens. */
+function initLoop() {
+  const loop = $('[data-loop]');
+  if (!loop) return;
+  loop.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') loop.classList.toggle('is-paused'); });
+}
+
 /* =========================================================
    Motion
    ========================================================= */
@@ -273,19 +280,6 @@ function initStack() {
   gsap.from($$('[data-card]', stack), { y: 120, opacity: 0, rotate: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: stack, start: 'top 80%' }, onComplete: () => lay() });
 }
 
-/** Work: the cards start as a messy pile and tidy into a grid as you scroll. */
-function initTable() {
-  const table = $('[data-table]');
-  if (!table) return;
-  const cards = $$('[data-wcard]', table);
-  const wide = matchMedia('(min-width: 900px)').matches;
-  const mess = [[-60, 40, -9], [70, -30, 7], [-40, -60, 5], [50, 50, -6]];
-  const k = wide ? 1 : 0.35;
-  gsap.fromTo(cards,
-    { x: (i) => mess[i % 4][0] * k, y: (i) => mess[i % 4][1] * k, rotate: (i) => mess[i % 4][2] },
-    { x: 0, y: 0, rotate: 0, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: table, start: 'top 85%', end: wide ? 'center 55%' : 'top 25%', scrub: 0.8 } });
-}
-
 /** Journey: the road draws itself and a little avatar walks along it. */
 function initRoad() {
   const wrap = $('[data-road]');
@@ -355,6 +349,7 @@ initMenu();
 initForm();
 initNav();
 initBoard();
+initLoop();
 if (reduce) fitRoad();
 
 if (!reduce) {
@@ -362,7 +357,6 @@ if (!reduce) {
   const ctx = gsap.context(() => {
     initReveals();
     initStack();
-    initTable();
     initRoad();
   });
   initLook();
