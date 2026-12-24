@@ -285,7 +285,7 @@ function dotWord(canvas: HTMLCanvasElement, text: string) {
     const form = Math.min(1, prog / 0.45);            // gather
     const fade = prog < 0.55 ? 1 : Math.max(0.12, 1 - (prog - 0.55) / 0.3); // dim behind the quote
     const e = 1 - Math.pow(1 - form, 3);
-    ctx.fillStyle = `rgba(60,123,252,${fade})`;
+    ctx.fillStyle = `rgba(255,185,150,${fade})`;
     ctx.beginPath();
     for (const p of pts) {
       const x = p.sx + (p.x - p.sx) * e, y = p.sy + (p.y - p.sy) * e;
