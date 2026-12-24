@@ -1,26 +1,17 @@
 ---
 import { skills, tools } from '../data/site';
-const tone = ['y', 'w', 'd', 'g', 'w', 'y', 'w', 'd'];
 ---
 <section class="skills" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="sec-head sec-head--row">
-      <div>
-        <p class="chip-label" data-reveal>My toolbox</p>
-        <h2 id="skills-title" class="h2" data-split>Here's how I can <span class="mark">help you</span></h2>
-      </div>
-      <div class="board__ctrl" data-reveal>
-        <p class="note">psst, these stickers are draggable</p>
-        <button class="pill pill--line pill--sm" type="button" data-shuffle>Shuffle ✦</button>
-      </div>
-    </div>
-    <ul class="board" aria-label="Tools I work in" data-board>
-      {tools.map((t, i) => <li class={`sticker sticker--${tone[i % tone.length]}`} data-sticker>{t}</li>)}
+    <p class="kicker" data-reveal>Toolkit</p>
+    <h2 id="skills-title" class="h2" data-split>Here's how I can <span class="hl">help you</span></h2>
+    <ul class="tools" aria-label="Tools I work in" data-tools>
+      {tools.map((t) => <li class="tool" data-tool>{t}</li>)}
     </ul>
     <div class="meters">
-      {skills.map((g, gi) => (
+      {skills.map((g) => (
         <div class="meter" data-reveal>
-          <p class="label"><span>0{gi + 1}</span> {g.group}</p>
+          <h3>{g.group}</h3>
           <ul>
             {g.items.map((i) => (
               <li>

@@ -1,16 +1,20 @@
 ---
-import { Image } from 'astro:assets';
-import avatar from '../assets/about.png';
 import { nav, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <header class="nav" data-nav>
-  <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}><Image class="nav__avatar" src={avatar} alt="" widths={[72]} sizes="36px" format="webp" />{site.name}<span class="dot">.</span></a>
-  <nav aria-label="Primary" class="nav__links">
-    <ul>{nav.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}</ul>
-  </nav>
-  <a class="pill pill--solid nav__cta" href="#contact">Let's talk<Icon name="up" size={14} /></a>
-  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle><span></span><span></span></button>
+  <div class="nav__bar">
+    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>{site.name}<span class="nav__dot">.</span></a>
+    <nav aria-label="Primary" class="nav__links">
+      <ul>
+        {nav.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="pill pill--solid nav__cta" href="#contact">Let's talk</a>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
   <span class="nav__progress" aria-hidden="true"><i data-progress-bar></i></span>
 </header>
 
@@ -19,9 +23,9 @@ import Icon from './Icon.astro';
   <div class="menu__panel">
     <nav aria-label="Mobile" class="menu__nav">
       <ul>
-        <li style="--i:0"><a href="#top"><span class="menu__num">(00)</span>Home</a></li>
+        <li style="--i:0"><a href="#top"><span class="menu__num">00</span>Home</a></li>
         {nav.map((l, i) => (
-          <li style={`--i:${i + 1}`}><a href={l.href}><span class="menu__num">({String(i + 1).padStart(2, '0')})</span>{l.label}</a></li>
+          <li style={`--i:${i + 1}`}><a href={l.href}><span class="menu__num">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
         ))}
       </ul>
     </nav>

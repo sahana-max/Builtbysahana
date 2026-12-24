@@ -1,37 +1,42 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/about.png';
-import profile from '../assets/profile.png';
-import { about, aboutBubbles, education, hero, site } from '../data/site';
+import { about, aboutBubbles, education, hero, site, yearsExperience } from '../data/site';
 import Icon from './Icon.astro';
 const w = about.heading.split(' ');
 const headLead = w.slice(0, -3).join(' ');
 const headTail = w.slice(-3).join(' ');
-const cards = [portrait, profile, portrait];
 ---
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="container about__grid">
-    <div class="stack-wrap">
-      <div class="stack" data-stack>
-        {hero.roles.map((r, i) => (
-          <figure class="polaroid" data-card style={`--i:${i}`}>
-            <span class="polaroid__img"><Image src={cards[i % cards.length]} alt="" widths={[300, 480]} sizes="300px" format="webp" loading="lazy" /></span>
-            <figcaption><span class="note">I'm a</span>{r}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <p class="note stack__hint">click to shuffle the cards ↺</p>
-    </div>
     <div class="about__copy">
-      <p class="chip-label" data-reveal>About me</p>
-      <h2 id="about-title" class="h2" data-split>{headLead} <span class="mark">{headTail}</span></h2>
-      {about.paragraphs.map((p) => <p class="about__p" data-reveal>{p}</p>)}
-      <ul class="stat-cards" data-reveal>
-        {hero.stats.map((s) => <li><b><span data-count={s.value}>{s.value}</span>{s.suffix}</b><span>{s.label}</span></li>)}
+      <p class="kicker" data-reveal>About me</p>
+      <h2 id="about-title" class="h2" data-split>{headLead} <span class="hl">{headTail}</span></h2>
+      <div class="about__text">
+        {about.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+      </div>
+      <ul class="checks" data-reveal>
+        {about.highlights.map((h) => <li><Icon name="check" size={18} />{h}</li>)}
       </ul>
-      <ul class="checks" data-reveal>{about.highlights.map((h) => <li><Icon name="check" size={16} />{h}</li>)}</ul>
-      <p class="about__meta" data-reveal><b>Based in</b> {site.location} · {site.timezone}</p>
-      <ul class="tags" data-reveal>{aboutBubbles.map((b) => <li>{b}</li>)}</ul>
     </div>
+
+    <div class="portrait" aria-hidden="true" data-portrait>
+      <span class="portrait__shape"></span>
+      <span class="dots dots--a"></span>
+      <div class="portrait__frame"><Image src={portrait} alt="" widths={[360, 540]} sizes="380px" format="webp" loading="lazy" /></div>
+      <div class="portrait__chip portrait__chip--a" data-float><b>{yearsExperience}+</b><span>{hero.stats[0].label}</span></div>
+      <div class="portrait__chip portrait__chip--b" data-float><b>{hero.stats[2].value}+</b><span>{hero.stats[2].label}</span></div>
+    </div>
+  </div>
+
+  <div class="container about__more">
+    <div class="about__card" data-reveal>
+      <p class="label">Education</p>
+      <h3>{education.degree}</h3>
+      <p>{education.school}, {education.place}</p>
+      <p class="label about__based">Based in</p>
+      <p>{site.location} · {site.timezone}</p>
+    </div>
+    <ul class="chips" data-reveal>{aboutBubbles.map((b) => <li>{b}</li>)}</ul>
   </div>
 </section>
