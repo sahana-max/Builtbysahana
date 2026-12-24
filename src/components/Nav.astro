@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
   <nav aria-label="Primary" class="nav__links">
     <ul>{nav.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}</ul>
   </nav>
-  <a class="pill pill--light nav__cta" href="#contact">Let's talk<Icon name="up" size={14} /></a>
+  <a class="pill pill--solid nav__cta" href="#contact">Let's talk<Icon name="up" size={14} /></a>
   <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle><span></span><span></span></button>
   <span class="nav__progress" aria-hidden="true"><i data-progress-bar></i></span>
 </header>

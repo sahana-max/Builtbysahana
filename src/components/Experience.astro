@@ -1,23 +1,22 @@
 ---
 import { experience } from '../data/site';
 const last = experience.length - 1;
-const rows = experience.map((e, i) => ({ ...e, i })).reverse();
 ---
-<section class="path" id="experience" aria-labelledby="exp-title">
+<section class="years" id="experience" aria-labelledby="exp-title">
   <div class="container">
-    <div class="sec-head">
-      <p class="label" data-reveal><span>(04)</span> Experience</p>
-      <h2 id="exp-title" class="h2" data-split>The path I've <em>taken</em><span class="dot">.</span></h2>
-    </div>
-    <ol class="rows">
-      {rows.map((e) => (
-        <li class={`row${e.i === last ? ' row--now' : ''}`} data-row>
-          <p class="row__period">{e.period}{e.i === last && <span class="row__now">Now</span>}</p>
-          <div class="row__main">
-            <h3 class="row__role">{e.role}</h3>
-            <p class="row__co">{e.company} <span>· {e.location}</span></p>
+    <p class="kicker" data-reveal>Experience</p>
+    <h2 id="exp-title" class="h2" data-split>The path I've <em>taken.</em></h2>
+    <ol class="years__list">
+      <span class="years__line" aria-hidden="true"><i data-years-fill></i></span>
+      {experience.map((e, i) => (
+        <li class="yr" data-yr>
+          <span class="yr__dot" aria-hidden="true"></span>
+          <p class="yr__big"><span class="yr__ghost">{e.period}</span><span class="yr__fill" data-yr-fill aria-hidden="true">{e.period}</span></p>
+          <div class="yr__info">
+            <h3 class="yr__role">{e.role}{i === last && <span class="yr__now">Now</span>}</h3>
+            <p class="yr__co">{e.company} · {e.location}</p>
+            <ul class="yr__list">{e.points.map((p) => <li>{p}</li>)}</ul>
           </div>
-          <ul class="row__list">{e.points.map((p) => <li>{p}</li>)}</ul>
         </li>
       ))}
     </ol>

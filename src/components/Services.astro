@@ -1,24 +1,37 @@
 ---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.png';
 import { services } from '../data/site';
 import Icon from './Icon.astro';
+const orbit = ['code', 'layout', 'cart', 'search', 'chart', 'chat', 'users', 'sparkle'];
 ---
-<section class="expertise" id="services" aria-labelledby="services-title" data-exp>
-  <div class="container">
-    <div class="sec-head">
-      <p class="label" data-reveal><span>(02)</span> Services</p>
-      <h2 id="services-title" class="h2" data-split>Core <em>expertise</em><span class="dot">.</span></h2>
+<section class="svc" id="services" aria-labelledby="services-title" data-svc>
+  <div class="svc__pin" data-svc-pin>
+    <div class="container svc__grid">
+      <div class="svc__copy">
+        <p class="kicker" data-reveal>Services</p>
+        <h2 id="services-title" class="h2" data-split>Core <em>expertise.</em></h2>
+        <div class="svc__panels">
+          {services.map((s, i) => (
+            <article class="svc__panel" data-svc-panel>
+              <p class="svc__num"><span>{String(i + 1).padStart(2, '0')}</span> / {String(services.length).padStart(2, '0')}</p>
+              <h3 class="svc__title"><span class="svc__ic"><Icon name={s.icon} size={20} /></span>{s.title}</h3>
+              <ul class="slashes">{s.items.map((it) => <li>{it}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit__ring" data-orbit>
+          {orbit.map((ic, i) => (
+            <span class="orbit__node" style={`--a:${(360 / orbit.length) * i}deg`}><span class="orbit__ic" data-orbit-ic><Icon name={ic} size={20} /></span></span>
+          ))}
+        </div>
+        <div class="orbit__photo"><Image src={profile} alt="" widths={[360, 560]} sizes="280px" format="webp" loading="lazy" /></div>
+        <span class="orbit__active" data-orbit-active>
+          {services.map((s) => <span class="orbit__aic"><Icon name={s.icon} size={30} /></span>)}
+        </span>
+      </div>
     </div>
-    <div class="steps" data-steps>
-      <span class="steps__line" aria-hidden="true"><i data-steps-fill></i></span>
-      {services.map((s, i) => (
-        <article class="step" data-step>
-          <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
-          <span class="step__icon"><Icon name={s.icon} size={22} /></span>
-          <h3 class="step__title">{s.title}</h3>
-          <ul class="step__items">{s.items.map((it) => <li>{it}</li>)}</ul>
-        </article>
-      ))}
-    </div>
-    <a class="pill pill--light expertise__cta" href="#contact" data-reveal>Let's talk<span class="pill__ic"><Icon name="up" size={14} /></span></a>
   </div>
 </section>

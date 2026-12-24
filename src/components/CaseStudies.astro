@@ -6,27 +6,32 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*
 const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
 ---
 <section class="work" id="work" aria-labelledby="work-title">
-  <div class="container">
-    <div class="sec-head">
-      <p class="label" data-reveal><span>(03)</span> Selected work</p>
-      <h2 id="work-title" class="h2" data-split>Case <em>studies</em><span class="dot">.</span></h2>
+  <div class="container work__head">
+    <div>
+      <p class="kicker" data-reveal>Selected work</p>
+      <h2 id="work-title" class="h2" data-split>Case <em>studies.</em></h2>
     </div>
-    <ul class="work__grid">
+    <div class="work__nav">
+      <button class="round" type="button" aria-label="Previous project" data-work-prev><Icon name="left" size={18} /></button>
+      <button class="round round--solid" type="button" aria-label="Next project" data-work-next><Icon name="right" size={18} /></button>
+    </div>
+  </div>
+  <div class="rope">
+    <svg class="rope__line" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path data-rope d="M0,40 Q720,110 1440,40" /></svg>
+    <ul class="rope__track" data-work-track>
       {caseStudies.map((c, i) => (
-        <li class={`wcard wcard--${i % 4}`} data-wcard>
-          <a class="wcard__link" href={c.url} target="_blank" rel="noopener">
-            <figure class="wcard__shot">
-              {img(c.image) && <Image src={img(c.image)} alt={`${c.title} website homepage`} widths={[600, 900, 1200]} sizes="(min-width: 900px) 50vw, 92vw" loading="lazy" data-parallax />}
-              <span class="wcard__view" aria-hidden="true">Visit site<Icon name="up" size={14} /></span>
+        <li class={`hang hang--${i % 4}`} data-hang>
+          <span class="hang__pin" aria-hidden="true"></span>
+          <article class="hang__card">
+            <figure class="hang__shot">
+              {img(c.image) && <Image src={img(c.image)} alt={`${c.title} website homepage`} widths={[480, 720]} sizes="360px" loading="lazy" />}
             </figure>
-            <div class="wcard__body">
-              <p class="wcard__tag"><span>({String(i + 1).padStart(2, '0')})</span> {c.tag}</p>
-              <h3 class="wcard__title">{c.title}</h3>
-              <p class="wcard__text">{c.summary}</p>
-              <p class="wcard__more">{c.detail}</p>
-            </div>
-            <span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
+            <p class="hang__tag">{c.tag}</p>
+            <h3 class="hang__title">{c.title}</h3>
+            <p class="hang__text">{c.summary}</p>
+            <p class="hang__more">{c.detail}</p>
+            <a class="pill pill--dark pill--sm" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={13} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
+          </article>
         </li>
       ))}
     </ul>

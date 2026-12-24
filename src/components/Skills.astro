@@ -3,10 +3,8 @@ import { skills, tools } from '../data/site';
 ---
 <section class="skills" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <div class="sec-head">
-      <p class="label" data-reveal><span>(05)</span> Toolkit</p>
-      <h2 id="skills-title" class="h2" data-split>Here's how I can <em>help you</em><span class="dot">.</span></h2>
-    </div>
+    <p class="kicker" data-reveal>Toolkit</p>
+    <h2 id="skills-title" class="h2" data-split>Here's how I can <em>help you.</em></h2>
     <ul class="tools" aria-label="Tools I work in" data-tools>
       {tools.map((t) => <li class="tool" data-tool>{t}</li>)}
     </ul>

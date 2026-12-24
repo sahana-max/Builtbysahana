@@ -1,17 +1,14 @@
 ---
 import { hero } from '../data/site';
 ---
-<section class="numbers" id="numbers" aria-labelledby="numbers-title">
+<section class="dots" id="numbers" aria-labelledby="numbers-title">
   <div class="container">
-    <div class="sec-head">
-      <p class="label" data-reveal><span>(06)</span> Numbers</p>
-      <h2 id="numbers-title" class="h2" data-split>Career <em>highlights</em><span class="dot">.</span></h2>
-    </div>
-    <ul class="numbers__grid">
-      {hero.stats.map((s) => (
-        <li class="num" data-num>
-          <span class="num__value"><span data-count={s.value}>{s.value}</span><em>{s.suffix}</em></span>
-          <span class="num__label">{s.label}</span>
+    <h2 id="numbers-title" class="h2" data-split>Career <em>highlights.</em></h2>
+    <ul class="dots__list">
+      {hero.stats.map((s, i) => (
+        <li class={`dn${i % 2 ? ' dn--r' : ''}`} data-dn>
+          <span class="dn__value"><span data-count={s.value}>{s.value}</span>{s.suffix}</span>
+          <span class="dn__label">{s.label}</span>
         </li>
       ))}
     </ul>

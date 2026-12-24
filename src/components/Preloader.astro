@@ -1,17 +1,18 @@
 ---
-import { hero } from "../data/site";
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.png';
+import { tools } from '../data/site';
+const cycle = tools.slice(0, 6);
 ---
 <div class="preloader" aria-hidden="true">
-  <div class="preloader__center">
-    <span class="preloader__mark">S</span>
-    <span class="preloader__name">
-      <span class="preloader__mask"><span>Sahana</span></span>
-      <span class="preloader__mask"><span>Kaushar</span></span>
-    </span>
-    <span class="preloader__role">{hero.lineTwo}</span>
+  <div class="pre__name">
+    <span class="pre__outline">Sahana</span>
+    <span class="pre__fill" data-pre-fill>Sahana</span>
   </div>
-  <div class="preloader__foot">
-    <span class="preloader__count"><span data-preloader-count>0</span>%</span>
-    <span class="preloader__bar"><i data-preloader-bar></i></span>
+  <div class="pre__photo" data-pre-photo>
+    <Image src={profile} alt="" widths={[480, 760]} sizes="40vw" format="webp" loading="eager" />
   </div>
+  <p class="pre__tool"><span data-pre-tool data-tools={cycle.join('|')}>{cycle[0]}</span></p>
+  <p class="pre__count"><span data-preloader-count>0</span></p>
+  <div class="pre__cols" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <i></i>)}</div>
 </div>
