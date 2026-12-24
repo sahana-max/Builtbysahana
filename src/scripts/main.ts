@@ -217,85 +217,17 @@ function initLook() {
   }, { passive: true });
 }
 
-/** Hero video: frames drawn on a canvas, played forward by the scroll. */
-type Seq = { seek: (p: number) => void; intro: () => void };
-function initSeq(): Seq | null {
-  const canvas = $<HTMLCanvasElement>('[data-seq]');
-  const box = canvas?.parentElement;
-  const ctx2 = canvas?.getContext('2d');
-  if (!canvas || !box || !ctx2) return null;
-  const base = canvas.dataset.seq ?? '';
-  const count = Number(canvas.dataset.seqCount) || 0;
-  const frames: (HTMLImageElement | null)[] = new Array(count).fill(null);
-  const IDLE = Math.round(count * 0.12);
-  let cur = 0;
-  let want = 0;
-  const size = () => {
-    const r = box.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
-    draw(cur, true);
-  };
-  const nearest = (i: number) => {
-    for (let d = 0; d < count; d++) {
-      if (frames[i - d]) return i - d;
-      if (frames[i + d]) return i + d;
-    }
-    return -1;
-  };
-  function draw(i: number, force = false) {
-    const k = nearest(i);
-    if (k < 0 || (k === cur && !force && i === want)) return;
-    const img = frames[k]!;
-    const s = Math.min(canvas!.width / img.naturalWidth, canvas!.height / img.naturalHeight);
-    const w = img.naturalWidth * s;
-    const h = img.naturalHeight * s;
-    ctx2!.clearRect(0, 0, canvas!.width, canvas!.height);
-    ctx2!.drawImage(img, (canvas!.width - w) / 2, canvas!.height - h, w, h);
-    cur = k;
-  }
-  const src = (i: number) => `${base}f${String(i + 1).padStart(3, '0')}.webp`;
-  const load = (i: number) => new Promise<void>((res) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => { frames[i] = img; if (Math.abs(i - want) <= 2) draw(want); res(); };
-    img.onerror = () => res();
-    img.src = src(i);
-  });
-  // first frame, then every 8th so scrubbing works early, then the rest
-  const order: number[] = [];
-  const finest = innerWidth < 960 ? 2 : 1;
-  for (const step of [8, 4, 2, 1].filter((n) => n >= finest)) for (let i = 0; i < count; i += step) if (!order.includes(i)) order.push(i);
-  (async () => {
-    await load(0);
-    size();
-    box.classList.add('is-live');
-    for (let i = 1; i < order.length; i += 6) await Promise.all(order.slice(i, i + 6).map(load));
-  })();
-  addEventListener('resize', size);
-  const seek = (p: number) => { want = Math.round(IDLE + p * (count - 1 - IDLE)); draw(want); };
-  const intro = () => { const o = { f: 0 }; gsap.to(o, { f: IDLE, duration: 1.4, ease: 'power1.inOut', onUpdate: () => { if (want <= IDLE) { want = Math.round(o.f); draw(want); } } }); };
-  return { seek, intro };
-}
-
-/** Hero: on desktop it holds in place while the video plays; the name splits apart. */
-function initHeroScroll(seq: Seq | null) {
+/** Hero: as you scroll away the name splits apart and the photo drifts slower than the page. */
+function initHeroScroll() {
   const hero = $('[data-hero]');
   if (!hero) return;
-  const mm = gsap.matchMedia();
-  const build = (pin: boolean) => {
-    const st = { trigger: hero, start: 'top top', end: pin ? '+=140%' : 'bottom top', scrub: 0.5, pin, anticipatePin: 1, onUpdate: (self: ScrollTrigger) => seq?.seek(self.progress) };
-    const tl = gsap.timeline({ scrollTrigger: st });
-    tl.to('[data-hero-l1]', { xPercent: -4, ease: 'none' }, 0)
-      .to('[data-hero-l2]', { xPercent: 5, ease: 'none' }, 0)
-      .to('[data-hero-blob]', { scale: 0.88, ease: 'none' }, 0)
-      .to('.hero__scroll', { opacity: 0, ease: 'none', duration: 0.2 }, 0);
-    if (!pin) tl.to('[data-hero-visual]', { yPercent: 12, ease: 'none' }, 0);
-    else tl.to('.hero__copy', { yPercent: -6, ease: 'none' }, 0);
-  };
-  mm.add('(min-width: 960px)', () => build(true));
-  mm.add('(max-width: 959px)', () => build(false));
+  const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.5 };
+  gsap.timeline({ scrollTrigger: st })
+    .to('[data-hero-l1]', { xPercent: -22, ease: 'none' }, 0)
+    .to('[data-hero-l2]', { xPercent: 22, ease: 'none' }, 0)
+    .to('[data-hero-visual]', { yPercent: 18, ease: 'none' }, 0)
+    .to('[data-hero-blob]', { scale: 0.88, ease: 'none' }, 0)
+    .to('.hero__scroll', { opacity: 0, ease: 'none', duration: 0.2 }, 0);
 }
 
 /** About: the polaroid stack shuffles itself; click to shuffle sooner. */
@@ -446,17 +378,15 @@ if (reduce) fitRoad();
 
 if (!reduce) {
   initSmoothScroll();
-  const seq = initSeq();
   const ctx = gsap.context(() => {
     initReveals();
-    initHeroScroll(seq);
+    initHeroScroll();
     initStack();
     initServices();
     initRoad();
   });
   initLook();
   intro().then(() => ScrollTrigger.refresh());
-  gsap.delayedCall(2.3, () => seq?.intro());
   addEventListener('load', () => ScrollTrigger.refresh());
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   addEventListener('pagehide', () => { ctx.revert(); lenis?.destroy(); });

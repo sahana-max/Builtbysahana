@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import seq from '../data/hero-seq.json';
+import profile from '../assets/hero-photo.png';
 import { hero, site } from '../data/site';
 import Icon from './Icon.astro';
 const [roleA, ...roleRest] = hero.roles;
 const stats = hero.stats.slice(0, 3);
-const seqBase = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero-seq/`;
 const ring = hero.roles.join(' ✦ ') + ' ✦ ';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
@@ -38,8 +37,7 @@ const ring = hero.roles.join(' ✦ ') + ' ✦ ';
       </svg>
       <div class="hero__photo" data-look>
         <div class="hero__photo-in" data-hero-photo>
-          <img class="hero__poster" src={`${seqBase}f001.webp`} width={seq.width} height={seq.height} alt={hero.imageAlt} fetchpriority="high" decoding="async" />
-          <canvas class="hero__seq" aria-hidden="true" data-seq={seqBase} data-seq-count={seq.count}></canvas>
+          <Image src={profile} alt={hero.imageAlt} widths={[420, 640, 900]} sizes="(min-width: 1000px) 40vw, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
         </div>
       </div>
       <p class="hero__note" data-hero-fade>move your cursor, I'll look at it!</p>

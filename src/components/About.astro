@@ -2,13 +2,12 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/about.png';
 import profile from '../assets/profile.png';
-import laptop from '../assets/hero-photo.png';
 import { about, aboutBubbles, hero, site } from '../data/site';
 import Icon from './Icon.astro';
 const w = about.heading.split(' ');
 const headLead = w.slice(0, -3).join(' ');
 const headTail = w.slice(-3).join(' ');
-const cards = [portrait, profile, laptop];
+const cards = [portrait, profile, portrait];
 const [lead, ...rest] = about.paragraphs;
 ---
 <section class="about" id="about" aria-labelledby="about-title">
