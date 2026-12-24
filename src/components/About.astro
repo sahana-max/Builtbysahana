@@ -2,38 +2,31 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/about.png';
 import profile from '../assets/profile.png';
-import { about, aboutBubbles, hero, site } from '../data/site';
+import { about, aboutBubbles, education, hero, site } from '../data/site';
 import Icon from './Icon.astro';
 const w = about.heading.split(' ');
 const headLead = w.slice(0, -3).join(' ');
 const headTail = w.slice(-3).join(' ');
 const cards = [portrait, profile, portrait];
-const [lead, ...rest] = about.paragraphs;
 ---
 <section class="about" id="about" aria-labelledby="about-title">
-  <span class="bg-num" aria-hidden="true" data-parallax="-30">01</span>
   <div class="container about__grid">
-    <div class="stack-col">
-      <div class="stack-wrap">
-        <span class="about__frame" aria-hidden="true" data-img-reveal="left"></span>
-        <div class="stack" data-stack>
-          {hero.roles.map((r, i) => (
-            <figure class="polaroid" data-card style={`--i:${i}`}>
-              <span class="polaroid__img"><Image src={cards[i % cards.length]} alt="" widths={[300, 480]} sizes="300px" format="webp" loading="lazy" /></span>
-              <figcaption><span class="note">I'm a</span>{r}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="note stack__hint">click to shuffle the cards ↺</p>
-        <span class="star star--a" aria-hidden="true">✦</span>
+    <div class="stack-wrap">
+      <div class="stack" data-stack>
+        {hero.roles.map((r, i) => (
+          <figure class="polaroid" data-card style={`--i:${i}`}>
+            <span class="polaroid__img"><Image src={cards[i % cards.length]} alt="" widths={[300, 480]} sizes="300px" format="webp" loading="lazy" /></span>
+            <figcaption><span class="note">I'm a</span>{r}</figcaption>
+          </figure>
+        ))}
       </div>
+      <p class="note stack__hint">click to shuffle the cards ↺</p>
     </div>
     <div class="about__copy">
       <p class="chip-label" data-reveal>About me</p>
       <h2 id="about-title" class="h2" data-split>{headLead} <span class="mark">{headTail}</span></h2>
-      <p class="about__lead" data-scrub-words>{lead}</p>
-      {rest.map((p) => <p class="about__p" data-reveal>{p}</p>)}
-      <ul class="stat-cards" data-stat-cards>
+      {about.paragraphs.map((p) => <p class="about__p" data-reveal>{p}</p>)}
+      <ul class="stat-cards" data-reveal>
         {hero.stats.map((s) => <li><b><span data-count={s.value}>{s.value}</span>{s.suffix}</b><span>{s.label}</span></li>)}
       </ul>
       <ul class="checks" data-reveal>{about.highlights.map((h) => <li><Icon name="check" size={16} />{h}</li>)}</ul>

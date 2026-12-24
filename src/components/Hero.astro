@@ -5,16 +5,16 @@ import { hero, site } from '../data/site';
 import Icon from './Icon.astro';
 const [roleA, ...roleRest] = hero.roles;
 const stats = hero.stats.slice(0, 3);
-const ring = hero.roles.join(' ✦ ') + ' ✦ ';
 ---
-<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="hero__hi" data-hero-fade>Hi there, I'm <span aria-hidden="true">👋</span></p>
+      <p class="note hero__hi" data-hero-fade>Hi there, I'm <span aria-hidden="true">👋</span></p>
       <h1 id="hero-title" class="hero__name">
-        <span class="line-mask"><span class="line" data-hero-line data-hero-l1>Sahana</span></span>
-        <span class="line-mask"><span class="line hero__l2" data-hero-line data-hero-l2>Kaushar<span class="dot">.</span></span></span>
+        <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
+        <span class="line-mask"><span class="line" data-hero-line>Kaushar<span class="dot">.</span></span></span>
         <span class="visually-hidden"> - {hero.lineTwo}</span>
+        <svg class="swoosh hero__swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M4,16 C60,6 120,4 170,10 S260,20 296,8" /></svg>
       </h1>
       <p class="hero__role" data-hero-fade><b>{roleA}</b> <span class="spark">✦</span> {roleRest.join(' & ')}</p>
       <p class="hero__headline" data-hero-fade>{hero.headline}</p>
@@ -28,19 +28,14 @@ const ring = hero.roles.join(' ✦ ') + ' ✦ ';
       </div>
     </div>
     <div class="hero__visual" data-hero-visual>
-      <span class="hero__blob" aria-hidden="true" data-hero-blob></span>
-      <svg class="hero__badge" viewBox="0 0 200 200" aria-hidden="true" data-hero-badge>
-        <defs><path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-        <circle cx="100" cy="100" r="98" />
-        <text><textPath href="#ringPath" textLength="485">{ring}</textPath></text>
-        <text class="hero__badge-star" x="100" y="114" text-anchor="middle">✦</text>
-      </svg>
+      <p class="note hero__note" data-hero-fade>move your cursor,<br />I'll look at it!
+        <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M4,6 C30,4 56,12 70,32 M70,32 l-10,-3 M70,32 l1,-10" /></svg>
+      </p>
+      <span class="hero__blob" aria-hidden="true"></span>
+      <span class="hero__ring" aria-hidden="true"></span>
       <div class="hero__photo" data-look>
-        <div class="hero__photo-in" data-hero-photo>
-          <Image src={profile} alt={hero.imageAlt} widths={[420, 640, 900]} sizes="(min-width: 1000px) 40vw, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
-        </div>
+        <Image src={profile} alt={hero.imageAlt} widths={[420, 640, 900]} sizes="(min-width: 1000px) 40vw, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
       </div>
-      <p class="hero__note" data-hero-fade>move your cursor, I'll look at it!</p>
       <ul class="hero__social" aria-label="Social links">
         <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={17} /></a></li>
         <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={17} /></a></li>
@@ -49,5 +44,4 @@ const ring = hero.roles.join(' ✦ ') + ' ✦ ';
       </ul>
     </div>
   </div>
-  <p class="hero__scroll" aria-hidden="true" data-hero-fade><span></span>Scroll</p>
 </section>

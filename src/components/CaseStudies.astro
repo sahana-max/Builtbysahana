@@ -6,8 +6,6 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*
 const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
 ---
 <section class="work" id="work" aria-labelledby="work-title">
-  <span class="bg-num" aria-hidden="true" data-parallax="-30">03</span>
-  <p class="work__giant" aria-hidden="true"><span data-hscroll="-1">Selected work ✦ Case studies ✦ Selected work ✦</span></p>
   <div class="container">
     <div class="sec-head">
       <p class="chip-label" data-reveal>Selected work</p>
@@ -15,7 +13,7 @@ const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
       <p class="note sec-head__note" data-reveal>hover to pause, click to visit ↓</p>
     </div>
   </div>
-  <div class="loop" data-loop data-loop-reveal>
+  <div class="loop" data-loop>
     <ul class="loop__track">
       {[0, 1].map((copy) => caseStudies.map((c, i) => (
         <li class={`pcard pcard--${i % 4}`} aria-hidden={copy ? 'true' : undefined}>

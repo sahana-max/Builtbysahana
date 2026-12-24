@@ -7,8 +7,6 @@ const last = experience.length - 1;
 const pics = [portrait, profile];
 ---
 <section class="road" id="experience" aria-labelledby="exp-title">
-  <span class="bg-num" aria-hidden="true" data-parallax="-30">04</span>
-  <div class="road__yearwrap" aria-hidden="true"><p class="road__year"><span data-year>{experience[0].period.match(/\d{4}/)?.[0]}</span></p></div>
   <div class="container">
     <div class="sec-head sec-head--center">
       <p class="chip-label" data-reveal>My journey</p>
@@ -22,7 +20,7 @@ const pics = [portrait, profile];
       </svg>
       <span class="road__walker" aria-hidden="true" data-walker><Image src={profile} alt="" widths={[96]} sizes="48px" format="webp" loading="lazy" /></span>
       <ol class="road__stops">
-        <li class="stop stop--edu" data-stop data-stop-year={experience[0].period.match(/\d{4}/)?.[0]}>
+        <li class="stop stop--edu" data-stop>
           <div class="stop__card">
             <p class="stop__year">{education.place}</p>
             <h3 class="stop__role">{education.degree}</h3>
@@ -30,7 +28,7 @@ const pics = [portrait, profile];
           </div>
         </li>
         {experience.map((e, i) => (
-          <li class={`stop${i % 2 ? '' : ' stop--r'}`} data-stop data-stop-year={e.period.match(/\d{4}/)?.[0]}>
+          <li class={`stop${i % 2 ? '' : ' stop--r'}`} data-stop>
             <div class="stop__card">
               <span class="tape" aria-hidden="true"></span>
               <p class="stop__year">{e.period}{i === last && <span class="stop__now">Now</span>}</p>
