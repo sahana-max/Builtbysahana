@@ -35,43 +35,6 @@ function initMenu() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); btn.focus(); } });
 }
 
-function initForm() {
-  const form = $<HTMLFormElement>('[data-contact-form]');
-  const status = $('[data-form-status]');
-  if (!form || !status) return;
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      status.textContent = 'Please fill in your name, a valid email and a message.';
-      form.reportValidity();
-      return;
-    }
-    const data = new FormData(form);
-    if (data.get('botcheck')) return;
-    const topic = String(data.get('topic') ?? '');
-    const sent = () => { form.classList.remove('is-sent'); void form.offsetWidth; form.classList.add('is-sent'); };
-    const action = form.dataset.action;
-    if (!action) {
-      const body = encodeURIComponent(`${topic ? `Topic: ${topic}\n\n` : ''}${data.get('message')}\n\n- ${data.get('name')} (${data.get('email')})`);
-      const subject = encodeURIComponent(topic ? `Portfolio enquiry: ${topic}` : 'Portfolio enquiry');
-      sent();
-      location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
-      status.textContent = 'Opening your email app...';
-      return;
-    }
-    status.textContent = 'Sending...';
-    try {
-      const res = await fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      sent();
-      form.reset();
-      status.textContent = 'Thanks! Your message is on its way. I will reply within one working day.';
-    } catch {
-      status.textContent = `Something went wrong. Please email me at ${form.dataset.email}.`;
-    }
-  });
-}
-
 function splitWords(h: HTMLElement): HTMLElement[] {
   const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
@@ -346,7 +309,6 @@ function initReveals() {
    Boot
    ========================================================= */
 initMenu();
-initForm();
 initNav();
 initBoard();
 initLoop();
