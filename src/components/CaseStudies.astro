@@ -1,40 +1,37 @@
 ---
 import { Image } from 'astro:assets';
-import { caseStudies, tools } from '../data/site';
+import { caseStudies } from '../data/site';
 import Icon from './Icon.astro';
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.jpg', { eager: true });
 const img = (key: string) => shots[`../assets/projects/${key}.jpg`]?.default;
-const logos = [...caseStudies.map((c) => new URL(c.url).host.replace(/^www\./, '')), ...tools];
 ---
-<section class="work tex-dark" id="work" aria-labelledby="work-title" data-work>
-  <div class="work__pin" data-work-pin>
-    <h2 id="work-title" class="giant giant--dots work__giant">Case studies</h2>
-    <div class="work__stage" aria-hidden="true">
+<section class="work" id="work" aria-labelledby="work-title" data-work>
+  <div class="container work__head">
+    <h2 id="work-title" class="h2" data-split>Case <span class="hl">studies</span></h2>
+    <div class="work__nav">
+      <span class="work__count" aria-hidden="true"><b data-work-idx>01</b> / {String(caseStudies.length).padStart(2, '0')}</span>
+      <button class="round" type="button" aria-label="Previous project" data-work-prev><Icon name="left" size={20} /></button>
+      <button class="round round--solid" type="button" aria-label="Next project" data-work-next><Icon name="right" size={20} /></button>
+    </div>
+  </div>
+
+  <div class="work__rail">
+    <ul class="work__track" data-work-track>
       {caseStudies.map((c, i) => (
-        <figure class={`wshot${i === 0 ? ' is-active' : ''}`} data-wshot style={`--r:${[-4, 3, -2, 5][i % 4]}deg`}>
-          {img(c.image) && <Image src={img(c.image)} alt="" widths={[480, 800, 1100]} sizes="(min-width: 900px) 620px, 90vw" loading="lazy" />}
-        </figure>
+        <li class="wcard" data-wcard>
+          <figure class="wcard__shot">
+            {img(c.image) && <Image src={img(c.image)} alt={`${c.title} website homepage`} widths={[480, 720]} sizes="(min-width: 900px) 400px, 80vw" loading="lazy" />}
+          </figure>
+          <div class="wcard__body">
+            <p class="wcard__tag"><span>{String(i + 1).padStart(2, '0')}</span>{c.tag}</p>
+            <h3 class="wcard__title">{c.title}</h3>
+            <p class="wcard__text">{c.summary}</p>
+            <p class="wcard__more">{c.detail}</p>
+            <a class="pill pill--line pill--sm" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={14} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
+          </div>
+        </li>
       ))}
-    </div>
-    <div class="work__info">
-      <div class="work__dots" aria-hidden="true">{caseStudies.map((_, i) => <i class={i === 0 ? 'is-active' : ''} data-wdot></i>)}</div>
-      <ol class="work__list">
-        {caseStudies.map((c, i) => (
-          <li class={`witem${i === 0 ? ' is-active' : ''}`} data-witem>
-            <figure class="witem__shot">
-              {img(c.image) && <Image src={img(c.image)} alt={`Screenshot of the ${c.title} website`} widths={[480, 800]} sizes="90vw" loading="lazy" />}
-            </figure>
-            <p class="witem__tag"><span>{String(i + 1).padStart(2, '0')}</span>{c.tag}</p>
-            <h3>{c.title}</h3>
-            <p>{c.summary}</p>
-            <p class="witem__more">{c.detail}</p>
-            <a class="pill pill--light" href={c.url} target="_blank" rel="noopener">Visit site<Icon name="up" size={16} /><span class="visually-hidden"> {c.title} (opens in a new tab)</span></a>
-          </li>
-        ))}
-      </ol>
-    </div>
-    <div class="logos" aria-hidden="true">
-      <div class="logos__track" data-logos>{[...logos, ...logos].map((l) => <span>{l}</span>)}</div>
-    </div>
+    </ul>
+    <div class="container"><span class="work__progress" aria-hidden="true"><i data-work-bar></i></span></div>
   </div>
 </section>

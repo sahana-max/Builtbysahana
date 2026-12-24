@@ -1,37 +1,27 @@
 ---
-import { experience, startYear } from '../data/site';
-const years = Array.from({ length: 2026 - startYear + 1 }, (_, i) => startYear + i);
+import { experience } from '../data/site';
 const last = experience.length - 1;
 ---
-<section class="field tex-dark" id="experience" aria-labelledby="exp-title">
-  <div class="field__pin" data-field-pin>
-    <p class="giant giant--dots field__giant" aria-hidden="true" data-giant>Experience</p>
-    <div class="field__head">
-      <p class="kicker">Experience</p>
-      <h2 id="exp-title" class="field__title">The path I've taken</h2>
+<section class="path" id="experience" aria-labelledby="exp-title">
+  <span class="dots dots--path" aria-hidden="true"></span>
+  <div class="container">
+    <div class="path__head">
+      <p class="kicker" data-reveal>Experience</p>
+      <h2 id="exp-title" class="h2" data-split>The path I've <span class="hl">taken</span></h2>
     </div>
-    <div class="field__viewport" data-field-viewport>
-      <div class="field__track" data-field-track>
-        <ol class="field__cards">
-          {experience.map((e, i) => (
-            <li class={`tslot${i === last ? ' tslot--now' : ''}`} style={`--k:${i}`}>
-              <article class="tcard" data-tcard>
-                <div class="tcard__in">
-                  <div class="tcard__top"><span class="tcard__v">v{i + 1}</span>{i === last && <span class="tcard__now">Now</span>}</div>
-                  <p class="tcard__period">{e.period}</p>
-                  <h3>{e.role}</h3>
-                  <p class="tcard__co">{e.company} <span class="path__loc">{e.location}</span></p>
-                  <ul class="tcard__list">{e.points.map((p) => <li>{p}</li>)}</ul>
-                </div>
-              </article>
-              <p class="tcard__cap" aria-hidden="true">{e.role}<br /><span>{e.period}</span></p>
-            </li>
-          ))}
-        </ol>
-        <div class="ruler" aria-hidden="true">
-          {years.map((y) => <span class="ruler__y">{y}</span>)}
-        </div>
-      </div>
-    </div>
+    <ol class="tl" data-tl>
+      <span class="tl__line" aria-hidden="true"><i data-tl-fill></i></span>
+      {experience.map((e, i) => (
+        <li class={`tl__row${i % 2 ? ' tl__row--r' : ''}${i === last ? ' tl__row--now' : ''}`} data-tl-row>
+          <span class="tl__dot" aria-hidden="true"></span>
+          <article class="tl__card">
+            <p class="tl__period">{e.period}{i === last && <span class="tl__now">Now</span>}</p>
+            <h3 class="tl__role">{e.role}</h3>
+            <p class="tl__co">{e.company} <span class="tl__loc">{e.location}</span></p>
+            <ul class="tl__list">{e.points.map((p) => <li>{p}</li>)}</ul>
+          </article>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

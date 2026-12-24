@@ -2,21 +2,37 @@
 import { services } from '../data/site';
 import Icon from './Icon.astro';
 ---
-<section class="services tex-cream cut cut--light" id="services" aria-labelledby="services-title">
-  <div class="container">
-    <h2 id="services-title" class="mega">Core expertise</h2>
-    <ul class="strip" data-strip>
-      {services.map((s, i) => (
-        <li class={`strip__item strip__item--${i + 1}${i === 0 ? ' is-open' : ''}`} tabindex="0" data-strip-item>
-          <span class="strip__num">{String(i + 1).padStart(2, '0')}</span>
-          <span class="strip__icon"><Icon name={s.icon} size={28} /></span>
-          <h3 class="strip__title">{s.title}</h3>
-          <ul class="strip__text strip__list">{s.items.map((it) => <li>{it}</li>)}</ul>
-        </li>
-      ))}
-    </ul>
-    <div class="caption-row">
-      <a class="pill pill--dark" href="#contact" data-magnetic>Let's talk</a>
+<section class="expertise" id="services" aria-labelledby="services-title" data-exp>
+  <span class="squiggle squiggle--exp" aria-hidden="true"></span>
+  <div class="expertise__pin" data-exp-pin>
+    <div class="container expertise__grid">
+      <div class="expertise__copy">
+        <p class="kicker" data-reveal>Services</p>
+        <h2 id="services-title" class="h2" data-split>Core <span class="hl">expertise</span></h2>
+        <ol class="tabs" aria-hidden="true">
+          {services.map((s, i) => (
+            <li class={`tab${i === 0 ? ' is-active' : ''}`} data-xp-tab>
+              <span class="tab__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="tab__title">{s.title}</span>
+              <span class="tab__bar"><i data-xp-bar></i></span>
+            </li>
+          ))}
+        </ol>
+        <a class="pill pill--solid expertise__cta" href="#contact">Let's talk</a>
+      </div>
+
+      <div class="deck" data-deck>
+        {services.map((s, i) => (
+          <article class={`dcard${i === 0 ? ' is-active' : ''}`} data-xp>
+            <div class="dcard__top">
+              <span class="dcard__icon"><Icon name={s.icon} size={28} /></span>
+              <span class="dcard__count">{String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}</span>
+            </div>
+            <h3 class="dcard__title">{s.title}</h3>
+            <ul class="dcard__items">{s.items.map((it) => <li><Icon name="check" size={16} />{it}</li>)}</ul>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>

@@ -1,31 +1,27 @@
 ---
 import { skills, tools } from '../data/site';
-const line = "Here's how I can help you";
 ---
-<section class="skills tex-cream" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="visually-hidden">{line}</h2>
-  <div class="mq" aria-hidden="true">
-    <div class="mq__row" data-mq="-1">{Array.from({ length: 3 }).map(() => <span>{line}<i>✦</i></span>)}</div>
-    <div class="mq__row mq__row--out" data-mq="1">{Array.from({ length: 3 }).map(() => <span>Toolkit<i>✦</i>Toolkit<i>✦</i></span>)}</div>
-  </div>
-  <ul class="tools" aria-label="Tools I work in" data-tools>
-    {tools.map((t, i) => (
-      <li class="tool" style={`--r:${[-6, 4, -3, 7, -5, 3, -7, 5, -2, 6][i % 10]}deg`} data-tool><span class="tool__n">{String(i + 1).padStart(2, '0')}</span><span class="tool__t">{t}</span></li>
-    ))}
-  </ul>
-  <div class="container meters">
-    {skills.map((g) => (
-      <div class="meter" data-meter>
-        <h3>{g.group}</h3>
-        <ul>
-          {g.items.map((i) => (
-            <li>
-              <div class="meter__head"><span>{i.name}</span><span class="meter__pct"><span data-count={i.level}>{i.level}</span>%</span></div>
-              <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}><span class="bar__fill" style={`width:${i.level}%`}></span></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
+<section class="skills" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <p class="kicker" data-reveal>Toolkit</p>
+    <h2 id="skills-title" class="h2" data-split>Here's how I can <span class="hl">help you</span></h2>
+    <ul class="tools" aria-label="Tools I work in" data-tools>
+      {tools.map((t) => <li class="tool" data-tool>{t}</li>)}
+    </ul>
+    <div class="meters">
+      {skills.map((g) => (
+        <div class="meter" data-reveal>
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((i) => (
+              <li>
+                <div class="meter__head"><span>{i.name}</span><span class="meter__pct"><span data-count={i.level}>{i.level}</span>%</span></div>
+                <div class="bar" role="img" aria-label={`${i.name}: ${i.level} percent`}><span class="bar__fill" style={`width:${i.level}%`}></span></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   </div>
 </section>

@@ -1,55 +1,63 @@
 ---
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.png';
-import portrait from '../assets/about.png';
-import { hero, site } from '../data/site';
+import { hero, site, tools } from '../data/site';
 import Icon from './Icon.astro';
+const parts = hero.headline.split(/(?<=\.)\s+/);
+const lead = parts.slice(0, -1).join(' ');
+const tail = parts[parts.length - 1];
 ---
-<section class="hero tex-cream" id="top" aria-labelledby="hero-title">
-  <div class="hero__mono" aria-hidden="true"><span>SK</span><span>SK</span></div>
-
-  <div class="hero__head">
-    <p class="hero__hello" data-hero-fade aria-hidden="true">Hello, I am</p>
-    <h1 id="hero-title" class="hero__title">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__wash" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <span class="squiggle squiggle--hello" aria-hidden="true"></span>
+    <p class="hero__hello" data-hero-fade>Hello, I am</p>
+    <h1 id="hero-title" class="hero__name">
       <span class="line-mask"><span class="line" data-hero-line>Sahana</span></span>
-      <span class="line-mask"><span class="line" data-hero-line>Kaushar</span></span>
+      <span class="line-mask"><span class="line line--green" data-hero-line>Kaushar</span></span>
       <span class="visually-hidden"> - {hero.lineTwo}</span>
     </h1>
-    <p class="hero__headline" data-hero-fade>{hero.headline}</p>
-  </div>
 
-  <div class="hero__media" data-hero-media>
-    <Image src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 640px, 92vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
-  </div>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__headline" data-hero-fade>{lead} <span class="hl">{tail}</span></p>
+        <p class="hero__roles" data-hero-fade>
+          <span class="hero__roles-label">I am a</span>
+          <span class="role-switcher" data-roles>
+            {hero.roles.map((r, i) => (
+              <span class="role-item" aria-hidden={i === 0 ? 'false' : 'true'}>{r}</span>
+            ))}
+          </span>
+        </p>
+        <p class="hero__cap" data-hero-fade>{hero.cards.about}</p>
+        <div class="hero__ctas" data-hero-fade>
+          <a class="pill pill--line" href="#about">About me</a>
+          <a class="pill pill--solid" href="#contact">Contact</a>
+        </div>
+      </div>
 
-  <aside class="hero__side hero__side--l" data-hero-fade>
-    <figure class="card-frame hero__card">
-      <span class="card-frame__in"><Image src={portrait} alt="" widths={[240, 360]} sizes="150px" format="webp" loading="eager" /></span>
-    </figure>
-    <p class="hero__roles">
-      <span class="hero__roles-label">I am a</span>
-      <span class="role-switcher" data-roles>
-        {hero.roles.map((r, i) => (
-          <span class="role-item" aria-hidden={i === 0 ? 'false' : 'true'}>{r}</span>
-        ))}
-      </span>
-    </p>
-    <p class="hero__cap">{hero.cards.about}</p>
-    <div class="hero__ctas">
-      <a class="pill pill--dark" href="#about" data-magnetic>About me</a>
-      <a class="pill pill--gold" href="#contact" data-magnetic>Contact</a>
+      <div class="hero__visual" data-hero-media>
+        <span class="hero__blob" aria-hidden="true" data-hero-disc></span>
+        <span class="dots dots--hero" aria-hidden="true"></span>
+        <span class="squiggle squiggle--hero" aria-hidden="true"></span>
+        <span class="hero__arch" aria-hidden="true"></span>
+        <Image class="hero__photo" src={profile} alt={hero.imageAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 520px, 86vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+      </div>
+
+      <aside class="hero__aside" data-hero-fade>
+        <p class="hero__cap">{hero.cards.focus}</p>
+        <p class="hero__cap">{hero.cards.invite} <a class="link" href="#contact">Say hello<Icon name="arrow" size={15} /></a></p>
+        <ul class="socials" aria-label="Social links">
+          <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a></li>
+          <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={18} /></a></li>
+          <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={18} /></a></li>
+          <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={18} /></a></li>
+        </ul>
+      </aside>
     </div>
-  </aside>
-
-  <aside class="hero__side hero__side--r" data-hero-fade>
-    <svg class="sig" viewBox="0 0 260 120" aria-hidden="true"><text x="6" y="88" data-sig>Sahana</text></svg>
-    <p class="hero__cap">{hero.cards.focus}</p>
-    <p class="hero__cap hero__invite">{hero.cards.invite} <a href="#contact">Say hello<Icon name="arrow" size={15} /></a></p>
-    <ul class="socials" aria-label="Social links">
-      <li><a href={site.linkedin} rel="noopener" target="_blank" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a></li>
-      <li><a href={site.github} rel="noopener" target="_blank" aria-label="GitHub"><Icon name="github" size={18} /></a></li>
-      <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={18} /></a></li>
-      <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={18} /></a></li>
-    </ul>
-  </aside>
+  </div>
 </section>
+
+<div class="band" aria-hidden="true">
+  <div class="band__track" data-band>{[0, 1].map(() => <span class="band__set">{tools.map((t) => <span class="band__chip">{t}</span>)}</span>)}</div>
+</div>

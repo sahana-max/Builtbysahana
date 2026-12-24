@@ -3,24 +3,29 @@ import { nav, site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <header class="nav" data-nav>
-  <a href="#top" class="nav__mark" aria-label={`${site.name} - back to top`}>
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 33 11v8L20 27 7 19v-8z" /><path d="M7 25l13 8 13-8" /></svg>
-  </a>
-  <a href="#top" class="nav__name" tabindex="-1" aria-hidden="true">Sahana Kaushar</a>
-  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
-    <span></span><span></span>
-  </button>
+  <div class="nav__bar">
+    <a href="#top" class="nav__brand" aria-label={`${site.name} - back to top`}>{site.name}<span class="nav__dot">.</span></a>
+    <nav aria-label="Primary" class="nav__links">
+      <ul>
+        {nav.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="pill pill--solid nav__cta" href="#contact">Let's talk</a>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+  <span class="nav__progress" aria-hidden="true"><i data-progress-bar></i></span>
 </header>
 
 <div id="site-menu" class="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu inert>
   <div class="menu__scrim" data-menu-close></div>
   <div class="menu__panel">
-    <svg class="menu__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 33 11v8L20 27 7 19v-8z" /><path d="M7 25l13 8 13-8" /></svg>
-    <nav aria-label="Primary" class="menu__nav">
+    <nav aria-label="Mobile" class="menu__nav">
       <ul>
         <li style="--i:0"><a href="#top"><span class="menu__num">00</span>Home</a></li>
         {nav.map((l, i) => (
-          <li style={`--i:${i + 1}`}><a href={l.href} data-nav-link><span class="menu__num">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
+          <li style={`--i:${i + 1}`}><a href={l.href}><span class="menu__num">{String(i + 1).padStart(2, '0')}</span>{l.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -32,12 +37,6 @@ import Icon from './Icon.astro';
         <li><a href={site.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a></li>
         <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
       </ul>
-      <p class="menu__legal">&copy; {new Date().getFullYear()} {site.name}</p>
     </div>
   </div>
 </div>
-
-<a class="dial" href="#top" aria-label="Back to top">
-  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="dial__bg" /><circle cx="22" cy="22" r="19" class="dial__fg" data-progress-ring /></svg>
-  <span class="dial__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</a>
